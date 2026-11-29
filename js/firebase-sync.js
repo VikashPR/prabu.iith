@@ -149,21 +149,29 @@ function renderAlumni(members) {
   }
 
   container.innerHTML = alumni
-    .map(
-      (m) => `
+    .map((m) => {
+      const rows = [
+        m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
+        m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
+        m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>Joined:</strong> ${esc(m.joined)}</span></li>` : '',
+        m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : '',
+      ].filter(Boolean).join('');
+
+      return `
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card member-card h-100 shadow-sm border">
-          <div class="card-body text-center p-4">
+          <div class="card-body d-flex flex-column text-center p-4">
             ${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" class="member-photo zoomable" loading="lazy">` : ''}
             <h4 class="h6 fw-bold mb-1">${esc(m.name)}</h4>
-            <span class="badge bg-secondary mb-2">${esc(m.category || 'Alumni')}</span>
-            <ul class="member-details">
-              ${(m.details || []).map((d) => `<li><i class="bi bi-dot text-primary me-1"></i>${esc(d)}</li>`).join('')}
-            </ul>
+            <div class="mb-2">
+              <span class="badge bg-secondary">${esc(m.category || 'Alumni')}</span>
+              ${m.roleId ? `<div class="member-role-id">${esc(m.roleId)}</div>` : ''}
+            </div>
+            <ul class="member-details">${rows}</ul>
           </div>
         </div>
-      </div>`
-    )
+      </div>`;
+    })
     .join('');
 }
 
