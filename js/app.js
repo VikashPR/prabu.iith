@@ -89,8 +89,19 @@
   /* --------------------------------------------------------------------------
      Publications Explorer (Simple "Show More" Pagination)
      -------------------------------------------------------------------------- */
-  function initPublications() {
-    const pubs = DATA.publications || [];
+  let pubsRef = [];
+  const pubState = {
+    query: '',
+    type: 'all',
+    year: 'all',
+    journal: 'all',
+    sort: 'newest',
+    visibleCount: 25,
+  };
+
+  function initPublications(overridePubs) {
+    pubsRef = Array.isArray(overridePubs) ? overridePubs : (DATA.publications || []);
+    const pubs = pubsRef;
     const listEl = document.getElementById('pubList');
     if (!listEl || !pubs.length) return;
 
@@ -113,13 +124,15 @@
     setEl('statArticles', articles);
     setEl('statPatents', patents);
 
-    // Populate Year & Journal dropdowns
+    // Populate Year & Journal dropdowns cleanly
+    yearEl.innerHTML = '<option value="all">All Years</option>';
     const years = pubs.map((p) => p.year).filter(Boolean);
     [...new Set(years)]
       .sort((a, b) => b - a)
       .forEach((y) => {
         yearEl.appendChild(Object.assign(document.createElement('option'), { value: y, textContent: y }));
       });
+    journalEl.innerHTML = '<option value="all">All Journals</option>';
     [...new Set(pubs.map((p) => p.journal).filter(Boolean))]
       .sort()
       .forEach((j) => {
@@ -127,18 +140,11 @@
       });
 
     const PAGE_STEP = 25;
-    const state = {
-      query: '',
-      type: 'all',
-      year: 'all',
-      journal: 'all',
-      sort: 'newest',
-      visibleCount: PAGE_STEP,
-    };
+    const state = pubState;
 
     function getFiltered() {
       const q = state.query.trim().toLowerCase();
-      return pubs
+      return pubsRef
         .filter((p) => {
           if (state.type !== 'all' && p.type !== state.type) return false;
           if (state.year !== 'all' && String(p.year || '') !== state.year) return false;
@@ -160,7 +166,7 @@
       const slice = filtered.slice(0, state.visibleCount);
 
       if (countEl) {
-        countEl.textContent = `Showing ${slice.length} of ${total} matching entries (${pubs.length} total)`;
+        countEl.textContent = `Showing ${slice.length} of ${total} matching entries (${pubsRef.length} total)`;
       }
 
       if (!slice.length) {
@@ -224,28 +230,31 @@
       }
     }
 
-    if (searchEl) searchEl.addEventListener('input', (e) => { state.query = e.target.value; state.visibleCount = PAGE_STEP; render(); });
-    if (typeEl) typeEl.addEventListener('change', (e) => { state.type = e.target.value; state.visibleCount = PAGE_STEP; render(); });
-    if (yearEl) yearEl.addEventListener('change', (e) => { state.year = e.target.value; state.visibleCount = PAGE_STEP; render(); });
-    if (journalEl) journalEl.addEventListener('change', (e) => { state.journal = e.target.value; state.visibleCount = PAGE_STEP; render(); });
-    if (sortEl) sortEl.addEventListener('change', (e) => { state.sort = e.target.value; state.visibleCount = PAGE_STEP; render(); });
+    if (!listEl.dataset.bound) {
+      listEl.dataset.bound = '1';
+      if (searchEl) searchEl.addEventListener('input', (e) => { state.query = e.target.value; state.visibleCount = PAGE_STEP; render(); });
+      if (typeEl) typeEl.addEventListener('change', (e) => { state.type = e.target.value; state.visibleCount = PAGE_STEP; render(); });
+      if (yearEl) yearEl.addEventListener('change', (e) => { state.year = e.target.value; state.visibleCount = PAGE_STEP; render(); });
+      if (journalEl) journalEl.addEventListener('change', (e) => { state.journal = e.target.value; state.visibleCount = PAGE_STEP; render(); });
+      if (sortEl) sortEl.addEventListener('change', (e) => { state.sort = e.target.value; state.visibleCount = PAGE_STEP; render(); });
 
-    listEl.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.copy-cite-btn');
-      if (!btn) return;
-      const pub = pubs.find((p) => p.id === Number(btn.dataset.id));
-      if (!pub) return;
-      try {
-        await navigator.clipboard.writeText(pub.fullText);
-        showToast('Citation copied to clipboard!');
-        btn.innerHTML = '<i class="bi bi-clipboard-check me-1"></i>Copied';
-        setTimeout(() => {
-          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy';
-        }, 2000);
-      } catch {
-        showToast('Copy failed — please select text manually.');
-      }
-    });
+      listEl.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.copy-cite-btn');
+        if (!btn) return;
+        const pub = pubsRef.find((p) => p.id === Number(btn.dataset.id));
+        if (!pub) return;
+        try {
+          await navigator.clipboard.writeText(pub.fullText);
+          showToast('Citation copied to clipboard!');
+          btn.innerHTML = '<i class="bi bi-clipboard-check me-1"></i>Copied';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy';
+          }, 2000);
+        } catch {
+          showToast('Copy failed — please select text manually.');
+        }
+      });
+    }
 
     render();
   }
@@ -253,20 +262,24 @@
   /* --------------------------------------------------------------------------
      Research Group (Bootstrap Cards)
      -------------------------------------------------------------------------- */
-  function initGroup() {
-    const members = DATA.group || [];
+  let groupRef = [];
+  let activeGroupCat = 'All';
+
+  function initGroup(overrideMembers) {
+    groupRef = Array.isArray(overrideMembers) ? overrideMembers : (DATA.group || []);
+    const members = groupRef;
     const gridEl = document.getElementById('groupGrid');
     const pillsEl = document.getElementById('groupCategoryPills');
     if (!gridEl || !members.length) return;
 
     const cats = ['All', ...new Set(members.map((m) => m.category))];
-    let active = 'All';
+    if (!cats.includes(activeGroupCat)) activeGroupCat = 'All';
 
     function renderPills() {
       pillsEl.innerHTML = cats
         .map((cat) => {
-          const count = cat === 'All' ? members.length : members.filter((m) => m.category === cat).length;
-          return `<button type="button" class="pill-btn${cat === active ? ' active' : ''}" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
+          const count = cat === 'All' ? groupRef.length : groupRef.filter((m) => m.category === cat).length;
+          return `<button type="button" class="pill-btn${cat === activeGroupCat ? ' active' : ''}" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
         })
         .join('');
     }
@@ -283,18 +296,22 @@
     const scholarSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>`;
 
     function renderGrid() {
-      const list = active === 'All' ? members : members.filter((m) => m.category === active);
+      const list = activeGroupCat === 'All' ? groupRef : groupRef.filter((m) => m.category === activeGroupCat);
       gridEl.innerHTML = list
         .map((m) => {
           const orcidId = (m.orcid || '').trim();
           const orcidUrl = orcidId ? (orcidId.startsWith('http') ? orcidId : `https://orcid.org/${orcidId}`) : '';
 
-          const rows = [
+          let rows = [
             m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
             m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
             m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>Joined:</strong> ${esc(m.joined)}</span></li>` : '',
             m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : ''
           ].filter(Boolean).join('');
+
+          if (!rows && Array.isArray(m.details)) {
+            rows = m.details.map((d) => `<li><i class="bi bi-dot text-primary me-1"></i>${esc(d)}</li>`).join('');
+          }
 
           return `
         <div class="col-12 col-sm-6 col-lg-4">
@@ -321,13 +338,16 @@
         .join('');
     }
 
-    pillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.pill-btn');
-      if (!btn) return;
-      active = btn.dataset.cat;
-      renderPills();
-      renderGrid();
-    });
+    if (!pillsEl.dataset.bound) {
+      pillsEl.dataset.bound = '1';
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        activeGroupCat = btn.dataset.cat;
+        renderPills();
+        renderGrid();
+      });
+    }
 
     renderPills();
     renderGrid();
@@ -380,6 +400,9 @@
     window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400), { passive: true });
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
+
+  window.renderPublications = initPublications;
+  window.renderGroup = initGroup;
 
   /* --------------------------------------------------------------------------
      Boot

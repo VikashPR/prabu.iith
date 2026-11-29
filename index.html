@@ -8,6 +8,8 @@
     content="Organometallics and Materials Chemistry Laboratory (Prof. Dr. Ganesan Prabu Sankar), Department of Chemistry, Indian Institute of Technology Hyderabad.">
   <title>Organometallics and Materials Chemistry Lab | IIT Hyderabad</title>
 
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css?v=2">
@@ -41,41 +43,8 @@
           <i class="bi bi-megaphone-fill me-2"></i>Updates
         </span>
         <div class="ticker-track-wrap flex-grow-1 overflow-hidden h-100 d-flex align-items-center">
-          <div class="ticker-track">
-            <span class="ticker-item">
-              <i class="bi bi-journal-text me-1"></i>
-              New paper published in <strong>2026</strong> — <a href="#publications"
-                class="text-white text-decoration-underline">View Publications</a>
-            </span>
-            <span class="ticker-sep">•</span>
-            <span class="ticker-item">
-              <i class="bi bi-mortarboard-fill me-1"></i>
-              <strong>PhD &amp; Post-Doc Positions:</strong> Seeking motivated MSc students (CSIR-JRF / UGC-JRF / GATE)
-              —
-              <a href="mailto:prabu@chy.iith.ac.in"
-                class="text-white text-decoration-underline">prabu@chy.iith.ac.in</a>
-            </span>
-            <span class="ticker-sep">•</span>
-            <span class="ticker-item">
-              <i class="bi bi-award-fill me-1"></i>
-              Mr. Amitkumar Girbide received the Wiley VCH-Chemistry A European Journal best poster award at IIT Bombay,
-              Feb 2025
-            </span>
-            <span class="ticker-sep">•</span>
-            <span class="ticker-item">
-              <i class="bi bi-journal-text me-1"></i>
-              New paper published in <strong>2026</strong> — <a href="#publications"
-                class="text-white text-decoration-underline">View Publications</a>
-            </span>
-            <span class="ticker-sep">•</span>
-            <span class="ticker-item">
-              <i class="bi bi-mortarboard-fill me-1"></i>
-              <strong>PhD &amp; Post-Doc Positions:</strong> Seeking motivated MSc students (CSIR-JRF / UGC-JRF / GATE)
-              —
-              <a href="mailto:prabu@chy.iith.ac.in"
-                class="text-white text-decoration-underline">prabu@chy.iith.ac.in</a>
-            </span>
-            <span class="ticker-sep">•</span>
+          <div class="ticker-track" id="tickerTrack">
+            <span class="ticker-item">Loading updates…</span>
           </div>
         </div>
       </div>
@@ -193,8 +162,8 @@
               style="width: 64px; height: 64px; flex-shrink: 0;" autoplay loop aria-hidden="true">
             </dotlottie-wc>
             <div>
-              <div class="hero-inst fw-semibold text-dark">Department of Chemistry</div>
-              <div class="hero-subinst text-muted">Indian Institute of Technology Hyderabad</div>
+              <div class="hero-inst fw-semibold text-dark" id="heroDept"></div>
+              <div class="hero-subinst text-muted" id="heroInst"></div>
             </div>
           </div>
 
@@ -212,10 +181,7 @@
             <span class="omc-initial-l">L</span>aboratory
           </h1>
 
-          <p class="hero-desc text-muted mb-4">
-            Led by <strong>Prof. Dr. Ganesan Prabu Sankar</strong>, our group investigates synthetic organometallic
-            chemistry, main-group molecules, homogeneous catalysis, and functional materials.
-          </p>
+          <p class="hero-desc text-muted mb-4" id="heroDesc">Loading…</p>
 
           <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
             <a href="#publications" class="btn btn-primary px-4 py-2">
@@ -226,18 +192,13 @@
             </a>
           </div>
 
-          <div class="hero-pillars d-flex flex-wrap gap-4 pt-3 border-top">
-            <span class="hero-pillar"><span class="pillar-dot pillar-o"></span>Synthesis</span>
-            <span class="hero-pillar"><span class="pillar-dot pillar-m"></span>Catalysis</span>
-            <span class="hero-pillar"><span class="pillar-dot pillar-c"></span>Materials</span>
-            <span class="hero-pillar"><span class="pillar-dot pillar-l"></span>Main-Group</span>
-          </div>
+          <div class="hero-pillars d-flex flex-wrap gap-4 pt-3 border-top" id="heroPillars"></div>
         </div>
 
         <div class="col-lg-6">
           <figure class="hero-media m-0">
-            <img src="https://people.iith.ac.in/prabu/images/gp26s.jpg"
-              alt="Organometallics and Materials Chemistry Lab Group Photo" class="hero-img rounded-3">
+            <img src="" alt="Organometallics and Materials Chemistry Lab Group Photo" class="hero-img rounded-3"
+              id="heroGroupImg">
           </figure>
         </div>
       </div>
@@ -253,7 +214,7 @@
         materials.
       </p>
       <figure class="hero-figure">
-        <img src="./GP-Research.jpeg" alt="Research Overview" class="zoomable hero-img" loading="lazy">
+        <img src="" alt="Research Overview" class="zoomable hero-img" id="researchOverviewImg" loading="lazy">
       </figure>
     </section>
 
@@ -340,75 +301,15 @@
       <h3 class="subsection-heading mt-4">
         <i class="bi bi-award-fill text-warning me-2"></i>Students Award / Fellowship
       </h3>
-      <ul class="highlights-list">
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Amitkumar Girbide (R. No: CY21RESCH01003) has received
-          the Wiley VCH-Chemistry A European Journal best poster award from the International Conference on Main Group
-          Molecules to Materials-III, held at IIT Bombay, India from 09th-12th Feb. 2025.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Nandeshwar Muneshwar Giridhar (R. No: CY18Resch11007)
-          has received the American Chemical Society-Organometallics best poster award from the International Conference
-          on Main Group Molecules to Materials-II, held at NISER Bhubaneswar, India from 13th-15th Dec 2021.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali's work on Chalcogen Bonding Induced
-          Tetraselenides from Twisted Diselenides (European Journal of Inorganic Chemistry, 2020, 25, 2403-2407.) has
-          been featured #OnTheCover and therefore made it into #MyFavouriteEurJIC #TopAuthors by the Editor of European
-          Journal of Inorganic Chemistry in 2021.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Mannaem Adinarayana has received the TEEP-KMU
-          internship fellowship from KMU, Taiwan, 2020.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Muneshwar Nandeshwar has received the internship
-          fellowship from Ritsumeikan University, Japan, Feb-2020 to March 2020.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. M. Maruthupandi has received the TEEP-KMU internship
-          fellowship from KMU, Taiwan, April 2019.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Gembali Raju has received the Best Poster Award from
-          National Symposium on Materials in Healthcare, 6th-8th Sept. 2018.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the JASSO internship fellowship
-          from Ritsumeikan University, Japan, Oct-2018 to Dec 2018.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the JASSO internship fellowship
-          from Ritsumeikan University, Japan, Dec-2017 to Jan 2018.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>A. Sathyanarayana has received the Ritsumeikan University
-          Post-Doc Fellowship from Ritsumeikan University, Japan, Feb 2017.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the JASSO internship
-          fellowship from Ritsumeikan University, Japan, Nov-2016 to Jan 2017.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the travel grant from
-          Ritsumeikan University, Japan, to attend the SOFT/HARD 2017 conference at Ritsumeikan University, Japan,
-          Jan-2017.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the JASSO internship
-          fellowship from Ritsumeikan University, Japan, Feb 2016 to Apr 2016.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the travel grant from
-          Ritsumeikan University, Japan, to attend the SOFT/HARD 2016 conference at Ritsumeikan University, Japan,
-          Jan-2017.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Ch. Nagababu has received the DAAD-DST PPP fellowship
-          to visit Ruhr University of Bochum, Germany, July-2016.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the DAAD-DST PPP fellowship
-          to visit Ruhr University of Bochum, Germany, July-2016.</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the Dalton Transactions
-          Best Poster Award from Frontiers in Inorganic and Organometallics organized by IIT Indore, April 14-15, 2016.
-        </li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Ch. Naga Babu has received the Best Poster Award from CRSI
-          Emerging Trends in Chemistry, February 18-20, 2016, CRSI-MKU (Among 84 posters).</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Gembali Raju has received the Best Poster Award from
-          10th Mid-year CRSI Symposium in Chemistry (CRSI Mid-2015), NIT Trichy, 23rd to 25th July 2015 (Among 324
-          posters).</li>
-        <li><i class="bi bi-star-fill text-warning me-2"></i>Ch. Naga Babu has received the Best Poster Award from
-          CRSI-NSC-17, 06th-08th Feb 2015 (Among 600 posters).</li>
+      <ul class="highlights-list" id="studentAwardsList">
+        <li class="text-muted">Loading…</li>
       </ul>
 
       <h3 class="subsection-heading mt-4">
         <i class="bi bi-gem text-primary me-2"></i>Research Excellence Awards
       </h3>
-      <ul class="highlights-list">
-        <li><i class="bi bi-gem text-primary me-2"></i>Ch. Naga Babu has received the Research Excellence Award from IIT
-          Hyderabad, March 2016.</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>Mr. Katam Srinivas has received the Research Excellence Award
-          from IIT Hyderabad, March 2016.</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>Dr. Paladugu Suresh has received the Research Excellence Award
-          from IIT Hyderabad, March 2016.</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>Dr. Arruri Sathyanarayana has received the Research Excellence
-          Award from IIT Hyderabad, March 2016.</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>Project based Personnel Exchange Programme Fellowship has been
-          Granted by DST-DAAD (DST-DAAD PPP-2015, Indo-German).</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>Ch. Naga Babu has received the Research Excellence Award from IIT
-          Hyderabad, March 2015.</li>
-        <li><i class="bi bi-gem text-primary me-2"></i>A. Sathyanarayana has received the Research Excellence Award from
-          IIT Hyderabad, March 2015.</li>
+      <ul class="highlights-list" id="researchAwardsList">
+        <li class="text-muted">Loading…</li>
       </ul>
     </section>
 
@@ -418,31 +319,21 @@
         <i class="bi bi-currency-dollar"></i>Fundings
       </h2>
       <p class="section-lead">
-        Details on current and past research grants supported by government agencies and industry partners:
-        <strong class="text-primary">23 Projects</strong>
+        <span id="fundingLeadText"></span>
+        <strong class="text-primary" id="fundingCountLabel"></strong>
       </p>
 
       <div class="row g-4 align-items-center mt-1">
         <div class="col-12 col-md-6">
-          <img src="https://people.iith.ac.in/prabu/images/Fund.png" alt="Research Funding Agencies"
-            class="funding-img img-fluid rounded-3 shadow-sm zoomable w-100" loading="lazy">
+          <img src="" alt="Research Funding Agencies" class="funding-img img-fluid rounded-3 shadow-sm zoomable w-100"
+            id="fundingImg" loading="lazy">
         </div>
         <div class="col-12 col-md-6">
           <p class="text-muted mb-3">
             <i class="bi bi-building-fill-check text-primary me-2"></i>
             Supported by leading national and international funding bodies:
           </p>
-          <div class="d-flex flex-wrap gap-2">
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">IITH</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">ANRF</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">CSIR</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">UGC</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">JST</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">JICA</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">DRDO</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">DAAD</span>
-            <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">ICMR</span>
-          </div>
+          <div class="d-flex flex-wrap gap-2" id="fundingAgencies"></div>
         </div>
       </div>
     </section>
@@ -458,77 +349,32 @@
       <!-- PI Profile -->
       <article class="pi-profile">
         <div class="pi-photo-col">
-          <img src="https://people.iith.ac.in/prabu/images/gp26a.jpg" alt="Prof. Dr. Ganesan Prabu Sankar"
-            class="pi-photo zoomable">
+          <img src="" alt="Principal Investigator" class="pi-photo zoomable" id="piPhoto">
         </div>
         <div class="pi-details">
-          <h3 class="pi-name">Prof. Dr. Ganesan Prabu Sankar</h3>
-          <p class="pi-title">
-            <i class="bi bi-building me-1 text-primary"></i>Department of Chemistry, IIT Hyderabad
-          </p>
+          <h3 class="pi-name" id="piName">Loading…</h3>
+          <p class="pi-title" id="piDept"></p>
 
           <h6 class="profile-subhead"><i class="bi bi-mortarboard-fill text-primary me-1"></i>Academic Profile</h6>
-          <ul class="profile-list">
-            <li><strong>Ph.D. (2004):</strong> Dept. of Chemistry, IIT Bombay, India</li>
-            <li><strong>M.Sc. (1999):</strong> School of Chemistry, University of Madras, India</li>
-            <li><strong>B.Sc. (1997):</strong> University of Madras, India</li>
-          </ul>
+          <ul class="profile-list" id="piAcademicList"></ul>
 
           <h6 class="profile-subhead mt-3"><i class="bi bi-briefcase-fill text-primary me-1"></i>Professional Experience
             — Present</h6>
-          <ul class="profile-list">
-            <li><strong>2019–:</strong> Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li><strong>2023–:</strong> Professor (Adjunct), Dept. of Heritage Science &amp; Technology, IITH</li>
-            <li><strong>2023–:</strong> Professor (Adjunct), CREATE, IIT Hyderabad</li>
-            <li><strong>2026 (Sept.)–:</strong> Member, Academic Advisory Committee, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Liaison Officer, OBC, PwD &amp; EWS, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Chairman, OBC Cell, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Student Grievance Cell, HST, IIT Hyderabad</li>
-          </ul>
+          <ul class="profile-list" id="piPresentExpList"></ul>
 
           <h6 class="profile-subhead mt-3"><i class="bi bi-clock-history text-primary me-1"></i>Professional Experience
             — Past</h6>
-          <ul class="profile-list">
-            <li>SSHN Visiting Faculty, University of Clermont-Ferrand, France</li>
-            <li>Visiting Faculty, NIMS, Japan</li>
-            <li>Faculty In-charge, Prime Minister's Research Fellowship (PMRF) Scheme, IITH</li>
-            <li>Visiting Researcher, Ritsumeikan University, Japan</li>
-            <li>DUO-ASEM Professor Fellowship</li>
-            <li>Dean (Students), IIT Hyderabad</li>
-            <li>Chair, Hostel Coordinating Unit, IIT Hyderabad</li>
-            <li>Chair, Counselling Cell, IIT Hyderabad</li>
-            <li>Warden, Hostel, IIT Hyderabad</li>
-            <li>Associate Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li>Alexander von Humboldt Visiting Fellow, AC-II, Ruhr-University of Bochum, Germany</li>
-            <li>Assistant Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li>Alexander von Humboldt Post-Doctoral Fellow, Ruhr-University of Bochum, Germany</li>
-            <li>CNRS Post-Doctoral Fellow, Sciences Chimiques de Rennes, University of Rennes, France</li>
-            <li>EGIDE Post-Doctoral Fellow, ISM, University of Bordeaux, France</li>
-          </ul>
+          <ul class="profile-list" id="piPastExpList"></ul>
 
           <h6 class="profile-subhead mt-3"><i class="bi bi-trophy-fill text-warning me-1"></i>Awards &amp; Fellowships
           </h6>
-          <ul class="profile-list">
-            <li><strong>2026:</strong> Faculty Excellence Awards based on Patents Granted, IIT Hyderabad</li>
-            <li><strong>2025:</strong> Best Teaching Award, IIT Hyderabad</li>
-            <li><strong>2024:</strong> Scientific High-Level Visiting Fellowship, France</li>
-            <li><strong>2022–2023:</strong> Visiting Researcher, Ritsumeikan University, Japan</li>
-            <li><strong>2021:</strong> FRSC (Fellow of the Royal Society of Chemistry), UK</li>
-            <li><strong>2020:</strong> DUO-ASEM Professor Fellowship, Germany</li>
-            <li><strong>2020:</strong> Best Teaching Award, IIT Hyderabad</li>
-            <li><strong>2013:</strong> Alexander von Humboldt Fellowship, Germany</li>
-            <li><strong>2013:</strong> IIT Bombay Research Paper Award</li>
-            <li><strong>2007:</strong> Alexander von Humboldt Fellowship, Germany</li>
-            <li><strong>2006:</strong> CNRS Post-Doctoral Fellowship, France</li>
-            <li><strong>2004–2006:</strong> EGIDE Post-Doctoral Fellowship, France</li>
-          </ul>
+          <ul class="profile-list" id="piAwardsList"></ul>
 
           <div class="pi-ids">
-            <span><i class="bi bi-fingerprint text-primary me-1"></i><strong>Scopus:</strong> 6506503252</span>
+            <span id="piScopus"></span>
             <span>
               <i class="bi bi-link-45deg text-primary me-1"></i><strong>ORCID:</strong>
-              <a href="https://orcid.org/0000-0003-1772-135X" target="_blank"
-                rel="noopener noreferrer">0000-0003-1772-135X</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" id="piOrcidLink"></a>
             </span>
           </div>
         </div>
@@ -547,6 +393,7 @@
         <i class="bi bi-mortarboard-fill"></i>Alumni
       </h2>
       <p class="section-lead">Former group members and where they are pursuing their careers now.</p>
+      <div id="alumniGrid" class="row g-3 mt-1"></div>
     </section>
 
     <!-- EQUIPMENT -->
@@ -585,31 +432,16 @@
           <h3 class="subsection-heading">
             <i class="bi bi-play-circle-fill text-primary me-2"></i>Courses Currently Offering
           </h3>
-          <ul class="course-list">
-            <li>CY 6120 — Advanced Organometallic Chemistry</li>
-            <li>CY 7140 — Fundamentals and Applications of Small Molecule X-ray Crystallography</li>
-            <li>CY52020 — Solid-State Chemistry</li>
-            <li>CY5110 — Concepts in Inorganic Chemistry</li>
-            <li>CY5130 — Advanced Inorganic Chemistry</li>
-            <li>IC1030 — Introduction to Systematic Inorganic Chemistry &amp; Applications</li>
-            <li>HT52020 — Spectroscopy Techniques for Heritage Material Analysis</li>
-            <li>CY60999 — Chemical Handling and Safe Laboratory Practices</li>
+          <ul class="course-list" id="currentCoursesList">
+            <li class="text-muted">Loading…</li>
           </ul>
         </div>
         <div class="col-12 col-md-6">
           <h3 class="subsection-heading">
             <i class="bi bi-check-circle-fill text-secondary me-2"></i>Courses Previously Offered
           </h3>
-          <ul class="course-list course-list--past">
-            <li>CY7995 — Data Analysis in Inorganic Chemistry</li>
-            <li>CY8998 — Applications of 3D Printing in Chemistry</li>
-            <li>CY8999 — Principles of Single Crystal X-Ray Diffraction</li>
-            <li>CY7120 — Advanced Organometallic Chemistry</li>
-            <li>CY6110 — Metals in Biological Systems</li>
-            <li>CY5111 — Inorganic Chemistry Practical's</li>
-            <li>CY6220 — Physical Methods in Chemistry</li>
-            <li>BTech — Preparative Course (Inorganic Chemistry)</li>
-            <li>Good Laboratory Practices (Short Lecture, 1h 30 min/Semester)</li>
+          <ul class="course-list course-list--past" id="pastCoursesList">
+            <li class="text-muted">Loading…</li>
           </ul>
         </div>
       </div>
@@ -622,93 +454,14 @@
       </h2>
       <p class="section-lead">Educational initiatives, science workshops, and community engagement activities.</p>
 
-      <div class="row g-3 mt-1">
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/RDC-230226a.jpg"
-              alt="Popular Science Lecture at PM SHREE Navodaya School" class="photo-img zoomable" loading="lazy">
-            <figcaption>Popular Science Lecture — PM SHREE Navodaya School, Class 11 (84 students) · 23.02.2026
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/rdc-230126.jpg"
-              alt="Popular Science Lecture at PM SHREE School ZPHS" class="photo-img zoomable" loading="lazy">
-            <figcaption>Popular Science Lecture — PM SHREE School (ZPHS), Class 7, 8 &amp; 9 (150 students) · 23.01.2026
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/OR-26-1.jpg"
-              alt="Popular Science Lecture at PM SHREE School ZPHS Jan 2026" class="photo-img zoomable" loading="lazy">
-            <figcaption>Popular Science Lecture — PM SHREE School (ZPHS), Class 7, 8 &amp; 9 (150 students) · 06.01.2026
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/OR-25-1.jpeg"
-              alt="Popular Science Lecture at Vidya Vikas and Meridian School" class="photo-img zoomable"
-              loading="lazy">
-            <figcaption>Popular Science Lecture — Vidya Vikas, Nizamabad &amp; Meridian School, Hyderabad · 12.12.2025
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/OR-25-2.jpeg"
-              alt="Popular Science Lecture at SV Jr College Sangareddy" class="photo-img zoomable" loading="lazy">
-            <figcaption>Popular Science Lecture — SV Jr College (120 students), Sangareddy, Telangana · 12.12.2025
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/RU-IITH.jpg" alt="RUIITHS-2025 Joint Symposium"
-              class="photo-img zoomable" loading="lazy">
-            <figcaption>Ritsumeikan University–IIT Hyderabad Joint Symposium-2025 (RUIITHS-2025), 29–30 Aug. 2025
-              <a href="https://sites.google.com/chy.iith.ac.in/ruiiths2025/ru-iith-2025" target="_blank"
-                rel="noopener noreferrer"> [Photos]</a>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/MMM-3.JPG"
-              alt="International Conference Main-Group Molecules to Materials-3" class="photo-img zoomable"
-              loading="lazy">
-            <figcaption>International Conference on Main-Group Molecules to Materials-3, 9–12 Dec. 2023
-              <a href="https://sites.google.com/chy.iith.ac.in/mmm-iii/home" target="_blank" rel="noopener noreferrer">
-                [Photos]</a>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <figure class="photo-item">
-            <img src="https://people.iith.ac.in/prabu/images/LG-18.JPG"
-              alt="Photofunctional Gold Molecules and Nano Materials 2019" class="photo-img zoomable" loading="lazy">
-            <figcaption>Photofunctional Gold Molecules and Nano Materials 2019 (PGMNM2019), 8 March 2019
-              <a href="https://photos.app.goo.gl/XoqhLS7NeuG5TQDv7" target="_blank" rel="noopener noreferrer">
-                [Photos]</a>
-            </figcaption>
-          </figure>
-        </div>
+      <div class="row g-3 mt-1" id="outreachCardsGrid">
+        <p class="text-muted">Loading…</p>
       </div>
 
       <h3 class="subsection-heading mt-4">
         <i class="bi bi-clock-history text-primary me-2"></i>Earlier Outreach Activities
       </h3>
-      <ul class="highlights-list">
-        <li><i class="bi bi-calendar2-check text-primary me-2"></i>RSC Chem Careers India, at IICT, India, Jan. 2018
-        </li>
-        <li><i class="bi bi-calendar2-check text-primary me-2"></i>JICA-IITH, IITH, Oct. 2018</li>
-        <li><i class="bi bi-calendar2-check text-primary me-2"></i>School Kids visit to research lab, IITH, Jan 2018
-          (Only for Girls)</li>
-        <li><i class="bi bi-calendar2-check text-primary me-2"></i>UG &amp; PG Girls, IITH (Only for Girls), March 2018
-        </li>
-      </ul>
+      <ul class="highlights-list" id="earlierOutreachList"></ul>
 
       <figure class="hero-figure mt-4">
         <img src="https://people.iith.ac.in/prabu/images/or-2019.gif" alt="Outreach 2019 Highlights"
@@ -737,36 +490,32 @@
       <div class="row g-4 align-items-start mt-1">
         <div class="col-12 col-lg-7">
           <div class="contact-info-clean">
-            <h3 class="contact-name mb-1">Prof. Dr. Ganesan Prabu Sankar</h3>
-            <p class="text-muted small mb-3">
-              Organometallics and Materials Chemistry Laboratory · Department of Chemistry, IIT Hyderabad
-            </p>
+            <h3 class="contact-name mb-1" id="contactPiName">Loading…</h3>
+            <p class="text-muted small mb-3" id="contactSubtitle"></p>
             <ul class="contact-list">
               <li>
                 <i class="bi bi-geo-alt-fill text-danger"></i>
-                <span>Kandi, Sangareddy, Telangana State, INDIA – 502285</span>
+                <span id="contactAddress"></span>
               </li>
               <li>
                 <i class="bi bi-envelope-fill text-primary"></i>
-                <a href="mailto:prabu@chy.iith.ac.in">prabu[at]chy.iith.ac.in</a>
+                <a href="#" id="contactEmail"></a>
               </li>
               <li>
                 <i class="bi bi-telephone-fill text-success"></i>
-                <span>+91 40 23 01 62 56</span>
+                <span id="contactPhone"></span>
               </li>
               <li>
                 <i class="bi bi-linkedin text-primary"></i>
                 <span>
-                  <a href="https://www.linkedin.com/in/prabuiith/" target="_blank"
-                    rel="noopener noreferrer">linkedin.com/in/prabuiith</a>
+                  <a href="#" target="_blank" rel="noopener noreferrer" id="contactPiLinkedin"></a>
                   <span class="text-muted small ms-1">(PI)</span>
                 </span>
               </li>
               <li>
                 <i class="bi bi-linkedin text-primary"></i>
                 <span>
-                  <a href="https://www.linkedin.com/in/omc-lab-761033425/" target="_blank"
-                    rel="noopener noreferrer">linkedin.com/in/omc-lab-761033425</a>
+                  <a href="#" target="_blank" rel="noopener noreferrer" id="contactLabLinkedin"></a>
                   <span class="text-muted small ms-1">(Lab)</span>
                 </span>
               </li>
@@ -788,7 +537,7 @@
             </div>
             <p class="text-muted small mt-3 mb-0">
               <i class="bi bi-mortarboard-fill text-primary me-1"></i>
-              Prospective PhD &amp; Post-Doc candidates (CSIR-JRF / UGC-JRF / GATE) may reach out via email.
+              <span id="contactRecruitmentNote"></span>
             </p>
           </div>
         </div>
@@ -822,10 +571,9 @@
   <!-- Toast -->
   <div id="toast" class="toast-notify" role="status" aria-live="polite"></div>
 
-  <script src="data/publications.js"></script>
-  <script src="data/group.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/app.js?v=2"></script>
+  <script type="module" src="js/firebase-sync.js"></script>
 </body>
 
 </html>
