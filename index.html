@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
   <meta charset="UTF-8">
@@ -7,566 +7,988 @@
   <meta name="description"
     content="Organometallics and Materials Chemistry Laboratory (Prof. Dr. Ganesan Prabu Sankar), Department of Chemistry, Indian Institute of Technology Hyderabad.">
   <title>Organometallics and Materials Chemistry Lab | IIT Hyderabad</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom overrides -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
 
-  <!-- Fixed Top Header -->
+  <!-- ===================================================================
+       Fixed Top Header
+       =================================================================== -->
   <header class="header-wrapper">
-    <div class="header-banner">
-      <img src="https://people.iith.ac.in/prabu/images/IITH26.png"
-        alt="Indian Institute of Technology Hyderabad Logo" class="header-img iith-logo">
-      <img src="https://people.iith.ac.in/prabu/images/OMC-1.jpg"
-        alt="Organometallics and Materials Chemistry Lab Banner" class="header-img omc-banner">
+    <!-- Logo Banner -->
+    <div class="header-banner border-bottom">
+      <div class="container-xl d-flex justify-content-between align-items-center py-2 px-3 gap-3">
+        <img src="https://people.iith.ac.in/prabu/images/IITH26.png" alt="Indian Institute of Technology Hyderabad Logo"
+          class="header-img iith-logo">
+        <img src="https://people.iith.ac.in/prabu/images/OMC-1.jpg"
+          alt="Organometallics and Materials Chemistry Lab Banner" class="header-img omc-banner d-none d-md-block">
+      </div>
     </div>
 
-    <nav class="top-bar" aria-label="Main Navigation">
-      <div class="nav-container">
-        <a href="https://www.iith.ac.in/" class="brand" target="_blank" rel="noopener noreferrer">
-          Indian Institute of Technology <span>Hyderabad</span>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-0" aria-label="Main Navigation">
+      <div class="container-xl px-3">
+        <a class="navbar-brand fw-bold text-primary" href="https://www.iith.ac.in/" target="_blank"
+          rel="noopener noreferrer">
+          IIT <span class="text-dark">Hyderabad</span>
         </a>
 
-        <div class="nav-actions">
-          <ul class="nav-menu" id="navMenu">
-            <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Theme Toggle -->
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="themeToggle" aria-label="Toggle dark mode"
+            title="Toggle dark mode">
+            <i class="bi bi-moon-fill" id="themeIcon"></i>
+          </button>
+          <!-- Mobile Toggle -->
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+        </div>
 
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-2 py-lg-0">
             <li class="nav-item">
-              <a href="#research" class="nav-link" aria-haspopup="true">Research ▾</a>
-              <ul class="dropdown-menu">
-                <li><a href="#publications" class="nav-link">Publications &amp; Patents</a></li>
-                <li><a href="#highlights" class="nav-link">Highlights</a></li>
-                <li><a href="#fundings" class="nav-link">Fundings</a></li>
+              <a href="#home" class="nav-link px-3 py-2 rounded fw-semibold">
+                <i class="bi bi-house-fill me-1 d-lg-none d-xl-inline"></i>Home
+              </a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle px-3 py-2 rounded fw-semibold" href="#research" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-flask-fill me-1 d-lg-none d-xl-inline"></i>Research
+              </a>
+              <ul class="dropdown-menu shadow border-0">
+                <li><a class="dropdown-item py-2" href="#publications">
+                    <i class="bi bi-journal-bookmark-fill me-2 text-primary"></i>Publications &amp; Patents</a></li>
+                <li><a class="dropdown-item py-2" href="#highlights">
+                    <i class="bi bi-trophy-fill me-2 text-warning"></i>Highlights</a></li>
+                <li><a class="dropdown-item py-2" href="#fundings">
+                    <i class="bi bi-currency-dollar me-2 text-success"></i>Fundings</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle px-3 py-2 rounded fw-semibold" href="#group" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-people-fill me-1 d-lg-none d-xl-inline"></i>Lab &amp; Group
+              </a>
+              <ul class="dropdown-menu shadow border-0">
+                <li><a class="dropdown-item py-2" href="#group">
+                    <i class="bi bi-person-badge-fill me-2 text-primary"></i>Research Group</a></li>
+                <li><a class="dropdown-item py-2" href="#alumni">
+                    <i class="bi bi-mortarboard-fill me-2 text-secondary"></i>Alumni</a></li>
+                <li><a class="dropdown-item py-2" href="#equipment">
+                    <i class="bi bi-tools me-2 text-danger"></i>Equipment</a></li>
+                <li><a class="dropdown-item py-2" href="#visit">
+                    <i class="bi bi-signpost-fill me-2 text-info"></i>Lab Visit</a></li>
               </ul>
             </li>
 
             <li class="nav-item">
-              <a href="#group" class="nav-link" aria-haspopup="true">Lab &amp; Group ▾</a>
-              <ul class="dropdown-menu">
-                <li><a href="#group" class="nav-link">Research Group</a></li>
-                <li><a href="#alumni" class="nav-link">Alumni</a></li>
-                <li><a href="#equipment" class="nav-link">Equipment</a></li>
-                <li><a href="#visit" class="nav-link">Lab Visit</a></li>
-              </ul>
+              <a href="#teaching" class="nav-link px-3 py-2 rounded fw-semibold">
+                <i class="bi bi-book-fill me-1 d-lg-none d-xl-inline"></i>Teaching
+              </a>
             </li>
-
-            <li class="nav-item"><a href="#teaching" class="nav-link">Teaching</a></li>
-            <li class="nav-item"><a href="#outreach" class="nav-link">Outreach</a></li>
-            <li class="nav-item"><a href="#photos" class="nav-link">Photos</a></li>
-            <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            <li class="nav-item">
+              <a href="#outreach" class="nav-link px-3 py-2 rounded fw-semibold">
+                <i class="bi bi-broadcast me-1 d-lg-none d-xl-inline"></i>Outreach
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#photos" class="nav-link px-3 py-2 rounded fw-semibold">
+                <i class="bi bi-images me-1 d-lg-none d-xl-inline"></i>Photos
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#contact" class="nav-link px-3 py-2 rounded fw-semibold">
+                <i class="bi bi-envelope-fill me-1 d-lg-none d-xl-inline"></i>Contact
+              </a>
+            </li>
           </ul>
-
-          <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"
-            title="Toggle dark mode">🌙</button>
-          <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuToggle"
-            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">☰</button>
         </div>
       </div>
     </nav>
   </header>
 
-  <!-- Non-overlapping Side Widgets (Desktop Wide Screens) -->
+  <!-- ===================================================================
+       Side Widgets — fixed right panel on very wide screens
+       =================================================================== -->
   <aside class="side-widgets" aria-label="Lab Updates and Visitor Counter">
-    <div class="widget-card">
-      <span class="update-badge">New Update</span>
-      <div class="widget-text">
-        New paper published in <strong>2026</strong>!
-        <a href="#publications">Read more →</a>
+
+    <!-- New Paper Alert -->
+    <div class="card border-0 shadow-sm side-widget-card">
+      <div class="card-body p-3">
+        <span class="badge bg-primary mb-2 d-inline-flex align-items-center gap-1">
+          <span class="pulsedot"></span> New Update
+        </span>
+        <p class="small mb-1">New paper published in <strong>2026</strong>!</p>
+        <a href="#publications" class="btn btn-sm btn-outline-primary w-100 mt-1">
+          <i class="bi bi-arrow-right-circle me-1"></i>Read more
+        </a>
       </div>
     </div>
 
-    <div class="widget-card">
-      <span class="update-badge">PhD &amp; Post-Doc</span>
-      <div class="widget-text">
-        Seeking motivated MSc students (CSIR-JRF / UGC-JRF / GATE) for full-time PhD. Contact
-        <strong>prabu@chy.iith.ac.in</strong>.
-        <a href="https://chemistry.iith.ac.in/?v=20" target="_blank" rel="noopener noreferrer">Dept. Info →</a>
+    <!-- PhD/Post-Doc -->
+    <div class="card border-0 shadow-sm side-widget-card">
+      <div class="card-body p-3">
+        <span class="badge bg-success mb-2 d-inline-flex align-items-center gap-1">
+          <i class="bi bi-mortarboard-fill"></i> PhD &amp; Post-Doc
+        </span>
+        <p class="small mb-1">Seeking motivated MSc students (CSIR-JRF / UGC-JRF / GATE) for full-time PhD.</p>
+        <a href="mailto:prabu@chy.iith.ac.in" class="btn btn-sm btn-outline-success w-100 mt-1">
+          <i class="bi bi-envelope me-1"></i>prabu@chy.iith.ac.in
+        </a>
+        <a href="https://chemistry.iith.ac.in/?v=20" target="_blank" rel="noopener noreferrer"
+          class="btn btn-sm btn-link w-100 p-0 mt-1 text-start small">
+          Dept. Info <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
       </div>
     </div>
 
-    <div class="widget-card">
-      <div class="widget-title">🌐 Visitors</div>
-      <a href="https://info.flagcounter.com/OMC_IITH" target="_blank" rel="noopener noreferrer">
-        <img
-          src="https://s01.flagcounter.com/count2/KLCi/bg_FFFFFF/txt_1711D1/border_FCFCFC/columns_8/maxflags_40/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
-          alt="Flag Counter Hit Counter" class="flag-counter-img" loading="lazy">
-      </a>
+    <!-- Visitor Counter -->
+    <div class="card border-0 shadow-sm side-widget-card">
+      <div class="card-body p-3 text-center">
+        <div class="fw-bold small text-uppercase text-muted mb-2 letter-spacing-1">
+          <i class="bi bi-globe2 me-1 text-primary"></i>Global Visitors
+        </div>
+        <a href="https://info.flagcounter.com/OMC_IITH" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://s01.flagcounter.com/count2/KLCi/bg_FFFFFF/txt_1711D1/border_FCFCFC/columns_8/maxflags_40/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
+            alt="Flag Counter Hit Counter" class="flag-counter-img img-fluid rounded" loading="lazy">
+        </a>
+      </div>
     </div>
+
   </aside>
 
+  <!-- Spacer to push content below fixed header -->
   <div class="content-spacer"></div>
 
-  <!-- Main Content -->
-  <main class="main-content" id="main-content">
+  <!-- ===================================================================
+       Main Content
+       =================================================================== -->
+  <main class="main-content container-fluid px-3 px-lg-4" id="main-content">
+    <main class="main-content" id="main-content">
 
-    <!-- Inline Positions Banner for Smaller Screens -->
-    <div class="inline-positions-banner">
-      <strong>PhD &amp; Post-Doc Positions:</strong> We are always looking for motivated MSc students with CSIR-JRF,
-      UGC-JRF, or GATE to pursue a full-time PhD in our lab. Contact
-      <a href="mailto:prabu@chy.iith.ac.in">prabu@chy.iith.ac.in</a> or visit the
-      <a href="https://chemistry.iith.ac.in/?v=20" target="_blank" rel="noopener noreferrer">Department of Chemistry
-        website →</a>
+      <!-- Inline Recruitment Banner (shows when side panel is hidden) -->
+      <div
+        class="alert alert-primary alert-dismissible d-none inline-positions-banner mb-4 border-start border-primary border-4"
+        role="alert">
+        <i class="bi bi-mortarboard-fill me-2"></i>
+        <strong>PhD &amp; Post-Doc Positions:</strong> We are always looking for motivated MSc students with CSIR-JRF,
+        UGC-JRF, or GATE to pursue a full-time PhD.
+        <a href="mailto:prabu@chy.iith.ac.in" class="alert-link">prabu@chy.iith.ac.in</a> |
+        <a href="https://chemistry.iith.ac.in/?v=20" target="_blank" rel="noopener noreferrer"
+          class="alert-link">Department Website →</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- ----------------------------------------------------------------
+         HOME
+         ---------------------------------------------------------------- -->
+      <section id="home" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-house-fill text-primary me-2"></i>Home
+          </h2>
+          <p class="text-muted">
+            Welcome to the <strong>Organometallics and Materials Chemistry Laboratory</strong> at IIT Hyderabad.
+            Our research focuses on synthesis, catalysis, and novel material development.
+          </p>
+          <figure class="hero-figure mt-3">
+            <img src="https://people.iith.ac.in/prabu/images/gp26s.jpg"
+              alt="Organometallics and Materials Chemistry Lab Group Photo" class="zoomable rounded-3 img-fluid w-100">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         RESEARCH
+         ---------------------------------------------------------------- -->
+      <section id="research" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-flask-fill text-primary me-2"></i>Research
+          </h2>
+          <p class="text-muted">
+            Explore our main research thrusts in organometallic chemistry, homogeneous catalysis, and advanced
+            functional
+            materials.
+          </p>
+          <figure class="hero-figure mt-3">
+            <img src="https://people.iith.ac.in/prabu/images/GP-Research.jpeg"
+              alt="Research Overview - Organometallics and Materials Chemistry"
+              class="zoomable rounded-3 img-fluid w-100" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         PUBLICATIONS & PATENTS
+         ---------------------------------------------------------------- -->
+      <section id="publications" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Publications &amp; Patents
+          </h2>
+          <p class="text-muted">
+            Search, filter, copy citations, or export our peer-reviewed journal articles and granted/filed patents.
+          </p>
+
+          <!-- Stats Row -->
+          <div class="row g-3 mb-4" aria-label="Publication Metrics">
+            <div class="col-6 col-md-3">
+              <div class="stat-card card border-0 bg-primary bg-opacity-10 text-center p-3 h-100">
+                <div class="stat-value fw-bold fs-2 text-primary" id="statTotalPubs">—</div>
+                <div class="small text-muted text-uppercase fw-semibold">
+                  <i class="bi bi-collection-fill me-1"></i>Total Entries
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card card border-0 bg-success bg-opacity-10 text-center p-3 h-100">
+                <div class="stat-value fw-bold fs-2 text-success" id="statArticles">—</div>
+                <div class="small text-muted text-uppercase fw-semibold">
+                  <i class="bi bi-file-earmark-text-fill me-1"></i>Journal Articles
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card card border-0 bg-warning bg-opacity-10 text-center p-3 h-100">
+                <div class="stat-value fw-bold fs-2 text-warning" id="statPatents">—</div>
+                <div class="small text-muted text-uppercase fw-semibold">
+                  <i class="bi bi-patch-check-fill me-1"></i>Patents
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card card border-0 bg-info bg-opacity-10 text-center p-3 h-100">
+                <div class="stat-value fw-bold fs-2 text-info" id="statYearSpan">—</div>
+                <div class="small text-muted text-uppercase fw-semibold">
+                  <i class="bi bi-calendar-range-fill me-1"></i>Active Years
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="pub-controls card bg-light border-0 p-3 mb-3" role="search" aria-label="Filter Publications">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-5 col-lg-4">
+                <label class="form-label small fw-semibold text-muted mb-1">
+                  <i class="bi bi-search me-1"></i>Search
+                </label>
+                <input type="search" id="pubSearch" class="form-control form-control-sm"
+                  placeholder="Title, author, journal, keyword, or patent no…" aria-label="Search publications">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Type</label>
+                <select id="pubTypeFilter" class="form-select form-select-sm" aria-label="Filter by type">
+                  <option value="all">All Types</option>
+                  <option value="Journal Article">Journal Articles</option>
+                  <option value="Patent">Patents</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Year</label>
+                <select id="pubYearFilter" class="form-select form-select-sm" aria-label="Filter by year">
+                  <option value="all">All Years</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Journal</label>
+                <select id="pubJournalFilter" class="form-select form-select-sm" aria-label="Filter by journal">
+                  <option value="all">All Journals</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Sort</label>
+                <select id="pubSort" class="form-select form-select-sm" aria-label="Sort publications">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="id-desc">Entry # High→Low</option>
+                  <option value="id-asc">Entry # Low→High</option>
+                </select>
+              </div>
+              <div class="col-12 d-flex gap-2 mt-1">
+                <button type="button" id="pubResetBtn" class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                </button>
+                <button type="button" id="pubExportBtn" class="btn btn-sm btn-primary">
+                  <i class="bi bi-download me-1"></i>Export List
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pub-toolbar-meta d-flex justify-content-between align-items-center mb-2 small text-muted px-1">
+            <span id="pubResultCount">Loading publications…</span>
+          </div>
+
+          <div id="pubList" class="pub-list" aria-live="polite"></div>
+          <div id="pubPagination"
+            class="pub-pagination mt-4 d-flex justify-content-center align-items-center gap-2 flex-wrap"></div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         HIGHLIGHTS
+         ---------------------------------------------------------------- -->
+      <section id="highlights" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-trophy-fill text-warning me-2"></i>Highlights
+          </h2>
+
+          <h3 class="h5 text-primary mt-4 mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-award-fill"></i> Students Awards &amp; Fellowships
+          </h3>
+          <ul class="highlights-list list-unstyled">
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Amitkumar Girbide (R. No: CY21RESCH01003) has
+              received the Wiley VCH-Chemistry A European Journal best poster award from the International Conference on
+              Main Group Molecules to Materials-III, held at IIT Bombay, India from 09th-12th Feb. 2025.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Nandeshwar Muneshwar Giridhar (R. No:
+              CY18Resch11007) has received the American Chemical Society-Organometallics best poster award from the
+              International Conference on Main Group Molecules to Materials-II, held at NISER Bhubaneswar, India from
+              13th-15th Dec 2021.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali's work on Chalcogen Bonding Induced
+              Tetraselenides from Twisted Diselenides (European Journal of Inorganic Chemistry, 2020, 25, 2403-2407.)
+              has been featured #OnTheCover and therefore made it into #MyFavouriteEurJIC #TopAuthors by the Editor of
+              European Journal of Inorganic Chemistry in 2021.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Mannaem Adinarayana has received the TEEP-KMU
+              internship fellowship from KMU, Taiwan, 2020.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Muneshwar Nandeshwar has received the internship
+              fellowship from Ritsumeikan University, Japan, Feb-2020 to March 2020.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. M. Maruthupandi has received the TEEP-KMU
+              internship fellowship from KMU, Taiwan, April 2019.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Gembali Raju has received the Best Poster Award
+              from National Symposium on Materials in Healthcare, 6th-8th Sept. 2018.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the JASSO internship
+              fellowship from Ritsumeikan University, Japan, Oct-2018 to Dec 2018.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the JASSO internship
+              fellowship from Ritsumeikan University, Japan, Dec-2017 to Jan 2018.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>A. Sathyanarayana has received the Ritsumeikan
+              University Post-Doc Fellowship from Ritsumeikan University, Japan, Feb 2017.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the JASSO internship
+              fellowship from Ritsumeikan University, Japan, Nov-2016 to Jan 2017.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. V. Moulali has received the travel grant from
+              Ritsumeikan University, Japan, to attend the SOFT/HARD 2017 conference at Ritsumeikan University, Japan,
+              Jan-2017.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the JASSO internship
+              fellowship from Ritsumeikan University, Japan, Feb 2016 to Apr 2016.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the travel grant from
+              Ritsumeikan University, Japan, to attend the SOFT/HARD 2016 conference at Ritsumeikan University, Japan,
+              Jan-2017.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Ch. Nagababu has received the DAAD-DST PPP
+              fellowship to visit Ruhr University of Bochum, Germany, July-2016.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the DAAD-DST PPP
+              fellowship to visit Ruhr University of Bochum, Germany, July-2016.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Katam Srinivas has received the Dalton Transactions
+              Best Poster Award from Frontiers in Inorganic and Organometallics organized by IIT Indore, April 14-15,
+              2016.</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Ch. Naga Babu has received the Best Poster Award from
+              CRSI Emerging Trends in Chemistry, February 18-20, 2016, CRSI-MKU (Among 84 posters).</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Mr. Gembali Raju has received the Best Poster Award
+              from 10th Mid-year CRSI Symposium in Chemistry (CRSI Mid-2015), NIT Trichy, 23rd to 25th July 2015 (Among
+              324 posters).</li>
+            <li><i class="bi bi-star-fill text-warning me-2"></i>Ch. Naga Babu has received the Best Poster Award from
+              CRSI-NSC-17, 06th-08th Feb 2015 (Among 600 posters).</li>
+          </ul>
+
+          <h3 class="h5 text-primary mt-4 mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-patch-exclamation-fill"></i> Research Excellence Awards
+          </h3>
+          <ul class="highlights-list list-unstyled">
+            <li><i class="bi bi-gem text-primary me-2"></i>Ch. Naga Babu has received the Research Excellence Award from
+              IIT Hyderabad, March 2016.</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>Mr. Katam Srinivas has received the Research Excellence Award
+              from IIT Hyderabad, March 2016.</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>Dr. Paladugu Suresh has received the Research Excellence
+              Award from IIT Hyderabad, March 2016.</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>Dr. Arruri Sathyanarayana has received the Research
+              Excellence Award from IIT Hyderabad, March 2016.</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>Project based Personnel Exchange Programme Fellowship has
+              been Granted by DST-DAAD (DST-DAAD PPP-2015, Indo-German).</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>Ch. Naga Babu has received the Research Excellence Award from
+              IIT Hyderabad, March 2015.</li>
+            <li><i class="bi bi-gem text-primary me-2"></i>A. Sathyanarayana has received the Research Excellence Award
+              from IIT Hyderabad, March 2015.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         FUNDINGS
+         ---------------------------------------------------------------- -->
+      <section id="fundings" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-currency-dollar text-success me-2"></i>Fundings
+          </h2>
+          <p class="text-muted">
+            Details on current and past research grants supported by government agencies and industry partners:
+            <strong class="text-success">23 Projects</strong>
+          </p>
+
+          <div class="row g-4 align-items-center mt-1">
+            <div class="col-12 col-md-6">
+              <img src="https://people.iith.ac.in/prabu/images/Fund.png" alt="Research Funding Agencies"
+                class="funding-img img-fluid rounded-3 shadow-sm zoomable w-100" loading="lazy">
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="text-muted mb-3">
+                <i class="bi bi-building-fill-check text-primary me-2"></i>
+                Supported by leading national and international funding bodies:
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">IITH</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">ANRF</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">CSIR</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">UGC</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">JST</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">JICA</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">DRDO</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">DAAD</span>
+                <span class="badge rounded-pill bg-primary fs-6 px-3 py-2">ICMR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         RESEARCH GROUP
+         ---------------------------------------------------------------- -->
+      <section id="group" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-people-fill text-primary me-2"></i>Research Group
+          </h2>
+          <p class="text-muted">Meet our Principal Investigator, Postdoctoral Fellows, Ph.D. Scholars, and Masters
+            students.</p>
+
+          <!-- PI Profile -->
+          <article class="pi-profile card bg-light border-0 p-4 mt-4 mb-4">
+            <div class="row g-4 align-items-start">
+              <div class="col-12 col-md-auto text-center">
+                <img src="https://people.iith.ac.in/prabu/images/gp26a.jpg" alt="Prof. Dr. Ganesan Prabu Sankar"
+                  class="pi-photo zoomable rounded-3 shadow">
+              </div>
+              <div class="col">
+                <h3 class="h4 fw-bold text-dark mb-1">Prof. Dr. Ganesan Prabu Sankar</h3>
+                <p class="text-primary fw-semibold mb-3">
+                  <i class="bi bi-building me-1"></i>Department of Chemistry, IIT Hyderabad
+                </p>
+
+                <!-- Academic Profile -->
+                <h6 class="text-uppercase text-muted fw-bold border-bottom pb-1 mb-2">
+                  <i class="bi bi-mortarboard-fill text-primary me-1"></i>Academic Profile
+                </h6>
+                <ul class="list-unstyled profile-list mb-3">
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>Ph.D. (2004):</strong> Dept. of Chemistry, IIT
+                    Bombay, India</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>M.Sc. (1999):</strong> School of Chemistry,
+                    University of Madras, India</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>B.Sc. (1997):</strong> University of Madras,
+                    India</li>
+                </ul>
+
+                <!-- Current Positions -->
+                <h6 class="text-uppercase text-muted fw-bold border-bottom pb-1 mb-2">
+                  <i class="bi bi-briefcase-fill text-primary me-1"></i>Professional Experience — Present
+                </h6>
+                <ul class="list-unstyled profile-list mb-3">
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2019–:</strong> Professor, Department of
+                    Chemistry, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2023–:</strong> Professor (Adjunct), Dept. of
+                    Heritage Science &amp; Technology, IITH</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2023–:</strong> Professor (Adjunct), CREATE,
+                    IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2026 (Sept.)–:</strong> Member, Academic
+                    Advisory Committee, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2024–:</strong> Liaison Officer, OBC, PwD &amp;
+                    EWS, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2024–:</strong> Chairman, OBC Cell, IIT
+                    Hyderabad</li>
+                  <li><i class="bi bi-dot text-primary me-1"></i><strong>2024–:</strong> Student Grievance Cell, HST,
+                    IIT Hyderabad</li>
+                </ul>
+
+                <!-- Past Positions -->
+                <h6 class="text-uppercase text-muted fw-bold border-bottom pb-1 mb-2">
+                  <i class="bi bi-clock-history text-primary me-1"></i>Professional Experience — Past
+                </h6>
+                <ul class="list-unstyled profile-list mb-3">
+                  <li><i class="bi bi-dot text-secondary me-1"></i>SSHN Visiting Faculty, University of
+                    Clermont-Ferrand, France</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Visiting Faculty, NIMS, Japan</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Faculty In-charge, Prime Minister's Research
+                    Fellowship (PMRF) Scheme, IITH</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Visiting Researcher, Ritsumeikan University, Japan
+                  </li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>DUO-ASEM Professor Fellowship</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Dean (Students), IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Chair, Hostel Coordinating Unit, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Chair, Counselling Cell, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Warden, Hostel, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Associate Professor, Department of Chemistry, IIT
+                    Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Alexander von Humboldt Visiting Fellow, AC-II,
+                    Ruhr-University of Bochum, Germany</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Assistant Professor, Department of Chemistry, IIT
+                    Hyderabad</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>Alexander von Humboldt Post-Doctoral Fellow,
+                    Ruhr-University of Bochum, Germany</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>CNRS Post-Doctoral Fellow, Sciences Chimiques de
+                    Rennes, University of Rennes, France</li>
+                  <li><i class="bi bi-dot text-secondary me-1"></i>EGIDE Post-Doctoral Fellow, ISM, University of
+                    Bordeaux, France</li>
+                </ul>
+
+                <!-- Awards -->
+                <h6 class="text-uppercase text-muted fw-bold border-bottom pb-1 mb-2">
+                  <i class="bi bi-trophy-fill text-warning me-1"></i>Awards &amp; Fellowships
+                </h6>
+                <ul class="list-unstyled profile-list mb-3">
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2026:</strong> Faculty Excellence Awards based
+                    on Patents Granted, IIT Hyderabad</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2025:</strong> Best Teaching Award, IIT
+                    Hyderabad</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2024:</strong> Scientific High-Level Visiting
+                    Fellowship, France</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2022–2023:</strong> Visiting Researcher,
+                    Ritsumeikan University, Japan</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2021:</strong> FRSC (Fellow of the Royal
+                    Society of Chemistry), UK</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2020:</strong> DUO-ASEM Professor Fellowship,
+                    Germany</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2020:</strong> Best Teaching Award, IIT
+                    Hyderabad</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2013:</strong> Alexander von Humboldt
+                    Fellowship, Germany</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2013:</strong> IIT Bombay Research Paper Award
+                  </li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2007:</strong> Alexander von Humboldt
+                    Fellowship, Germany</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2006:</strong> CNRS Post-Doctoral Fellowship,
+                    France</li>
+                  <li><i class="bi bi-dot text-warning me-1"></i><strong>2004–2006:</strong> EGIDE Post-Doctoral
+                    Fellowship, France</li>
+                </ul>
+
+                <!-- Identifiers -->
+                <div class="d-flex flex-wrap gap-3 pt-2 border-top">
+                  <span class="small text-muted">
+                    <i class="bi bi-fingerprint text-primary me-1"></i>
+                    <strong>Scopus Author ID:</strong> 6506503252
+                  </span>
+                  <span class="small text-muted">
+                    <i class="bi bi-link-45deg text-success me-1"></i>
+                    <strong>ORCID:</strong>
+                    <a href="https://orcid.org/0000-0003-1772-135X" target="_blank"
+                      rel="noopener noreferrer">0000-0003-1772-135X</a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <h3 class="h5 text-primary mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-person-badge-fill"></i> Current Group Members
+          </h3>
+          <div id="groupCategoryPills" class="d-flex flex-wrap gap-2 mb-3" role="group"
+            aria-label="Filter group members by role"></div>
+          <div id="groupGrid" class="group-grid row g-3"></div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         ALUMNI
+         ---------------------------------------------------------------- -->
+      <section id="alumni" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-mortarboard-fill text-secondary me-2"></i>Alumni
+          </h2>
+          <p class="text-muted">Former group members and where they are pursuing their careers now.</p>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         EQUIPMENT
+         ---------------------------------------------------------------- -->
+      <section id="equipment" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-tools text-danger me-2"></i>Equipment
+          </h2>
+          <p class="text-muted">Overview of major laboratory instruments and synthesis facilities available in our lab.
+          </p>
+          <figure class="hero-figure mt-3">
+            <img src="https://people.iith.ac.in/prabu/images/Equipment.gif" alt="Laboratory Equipment"
+              class="zoomable rounded-3 img-fluid w-100" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         LAB VISIT
+         ---------------------------------------------------------------- -->
+      <section id="visit" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-signpost-fill text-info me-2"></i>Lab Visit
+          </h2>
+          <p class="text-muted">Guidelines and scheduling information for prospective students and academic visitors.
+          </p>
+          <figure class="hero-figure mt-3">
+            <img src="https://people.iith.ac.in/prabu/images/lab.gif" alt="OMC Lab Visit"
+              class="zoomable rounded-3 img-fluid w-100" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         TEACHING
+         ---------------------------------------------------------------- -->
+      <section id="teaching" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-book-fill text-primary me-2"></i>Teaching
+          </h2>
+
+          <div class="row g-4 mt-1">
+            <div class="col-12 col-md-6">
+              <h3 class="h5 text-primary mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-play-circle-fill"></i> Courses Currently Offering
+              </h3>
+              <ul class="list-group list-group-flush course-list">
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY 6120 Advanced Organometallic Chemistry
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY 7140 Fundamentals and Applications of Small
+                  Molecule X-ray Crystallography
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY52020 Solid-State Chemistry
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY5110 Concepts in Inorganic Chemistry
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY5130 Advanced Inorganic Chemistry
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>IC1030: Introduction to Systematic Inorganic
+                  Chemistry &amp; Applications
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>HT52020: Spectroscopy Techniques for Heritage
+                  Material Analysis
+                </li>
+                <li class="list-group-item border-start border-primary border-3 ps-3">
+                  <i class="bi bi-journal-text text-primary me-2"></i>CY60999: Chemical Handling and Safe Laboratory
+                  Practices
+                </li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-6">
+              <h3 class="h5 text-secondary mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill"></i> Courses Previously Offered
+              </h3>
+              <ul class="list-group list-group-flush course-list">
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY7995: Data Analysis in Inorganic Chemistry
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY8998 Applications of 3D Printing in Chemistry
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY8999: Principles of Single Crystal X-Ray
+                  Diffraction
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY7120 Advanced Organometallic Chemistry
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY6110 Metals in Biological Systems
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY5111 Inorganic Chemistry Practical's
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>CY6220 Physical Methods in Chemistry
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>BTech: Preparative Course (Inorganic Chemistry)
+                </li>
+                <li class="list-group-item border-start border-secondary border-3 ps-3">
+                  <i class="bi bi-journal text-secondary me-2"></i>Good Laboratory Practices (Short Lecture, 1h 30
+                  min/Semester)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         OUTREACH
+         ---------------------------------------------------------------- -->
+      <section id="outreach" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-broadcast text-primary me-2"></i>Outreach
+          </h2>
+          <p class="text-muted">Educational initiatives, science workshops, and community engagement activities.</p>
+
+          <div class="row g-3 mt-1 outreach-grid">
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/RDC-230226a.jpg"
+                  alt="Popular Science Lecture at PM SHREE Navodaya School" class="card-img-top outreach-img zoomable"
+                  loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Popular Science Lecture to PM SHREE Navodaya School, Class 11 students (84) on 23.02.2026
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/rdc-230126.jpg"
+                  alt="Popular Science Lecture at PM SHREE School ZPHS" class="card-img-top outreach-img zoomable"
+                  loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Popular Science Lecture to PM SHREE School (ZPHS), Class 7, 8 &amp; 9 students (150) on 23.01.2026
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/OR-26-1.jpg"
+                  alt="Popular Science Lecture at PM SHREE School ZPHS Jan 2026"
+                  class="card-img-top outreach-img zoomable" loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Popular Science Lecture to PM SHREE School (ZPHS), Class 7, 8 &amp; 9 students (150) on 06.01.2026
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/OR-25-1.jpeg"
+                  alt="Popular Science Lecture at Vidya Vikas and Meridian School"
+                  class="card-img-top outreach-img zoomable" loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Popular Science Lecture to Vidya Vikas, Nizamabad, Class 11 &amp; 12 Science (90) students &amp;
+                    Meridian School, Hyderabad on 12.12.2025
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/OR-25-2.jpeg"
+                  alt="Popular Science Lecture at SV Jr College Sangareddy" class="card-img-top outreach-img zoomable"
+                  loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Popular Science Lecture to SV Jr College students (120), Sangareddy, Telangana, Date: 12.12.2025
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/RU-IITH.jpg" alt="RUIITHS-2025 Joint Symposium"
+                  class="card-img-top outreach-img zoomable" loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Ritsumeikan University–IIT Hyderabad Joint Symposium-2025 (RUIITHS-2025), 29th–30th Aug. 2025
+                    <a href="https://sites.google.com/chy.iith.ac.in/ruiiths2025/ru-iith-2025" target="_blank"
+                      rel="noopener noreferrer" class="ms-1"><i class="bi bi-images"></i> Photos</a>
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/MMM-3.JPG"
+                  alt="International Conference on Main-Group Molecules to Materials-3"
+                  class="card-img-top outreach-img zoomable" loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    International Conference on Main-Group Molecules to Materials-3, 9th–12th Dec. 2023
+                    <a href="https://sites.google.com/chy.iith.ac.in/mmm-iii/home" target="_blank"
+                      rel="noopener noreferrer" class="ms-1"><i class="bi bi-images"></i> Photos</a>
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="outreach-card card border-0 shadow-sm h-100 overflow-hidden">
+                <img src="https://people.iith.ac.in/prabu/images/LG-18.JPG"
+                  alt="Photofunctional Gold Molecules and Nano Materials 2019"
+                  class="card-img-top outreach-img zoomable" loading="lazy">
+                <div class="card-body p-3">
+                  <p class="card-text small text-muted">
+                    <i class="bi bi-calendar-event text-primary me-1"></i>
+                    Photofunctional Gold Molecules and Nano Materials 2019 (PGMNM2019), 8th March 2019
+                    <a href="https://photos.app.goo.gl/XoqhLS7NeuG5TQDv7" target="_blank" rel="noopener noreferrer"
+                      class="ms-1"><i class="bi bi-images"></i> Photos</a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <h3 class="h5 text-primary mt-4 mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-clock-history"></i> Earlier Outreach Activities
+          </h3>
+          <ul class="highlights-list list-unstyled">
+            <li><i class="bi bi-calendar2-check text-primary me-2"></i>RSC Chem Careers India, at IICT, India, Jan. 2018
+            </li>
+            <li><i class="bi bi-calendar2-check text-primary me-2"></i>JICA-IITH, IITH, Oct. 2018</li>
+            <li><i class="bi bi-calendar2-check text-primary me-2"></i>School Kids visit to research lab, IITH, Jan 2018
+              (Only for Girls)</li>
+            <li><i class="bi bi-calendar2-check text-primary me-2"></i>UG &amp; PG Girls, IITH (Only for Girls), March
+              2018</li>
+          </ul>
+
+          <figure class="hero-figure mt-3">
+            <img src="https://people.iith.ac.in/prabu/images/or-2019.gif" alt="Outreach 2019 Highlights"
+              class="zoomable rounded-3 img-fluid w-100" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         PHOTOS
+         ---------------------------------------------------------------- -->
+      <section id="photos" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-images text-primary me-2"></i>Photos
+          </h2>
+          <p class="text-muted">Gallery of lab events, conference participation, celebrations, and group activities.</p>
+          <a href="https://goo.gl/photos/Agqi5EKViAD7RMaK6" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mt-2">
+            <i class="bi bi-box-arrow-up-right me-2"></i>View Full Photo Archive (Since 2010)
+          </a>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------
+         CONTACT
+         ---------------------------------------------------------------- -->
+      <section id="contact" class="page-section card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="section-heading">
+            <i class="bi bi-envelope-fill text-primary me-2"></i>Contact
+          </h2>
+
+          <div class="contact-card card bg-light border-0 p-4 mt-3">
+            <h3 class="h5 fw-bold text-dark mb-3">
+              <i class="bi bi-person-circle text-primary me-2"></i>Prof. Dr. Ganesan Prabu Sankar
+            </h3>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2">
+                <i class="bi bi-flask-fill text-primary me-2"></i>Organometallics and Materials Chemistry Lab
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-building text-primary me-2"></i>Department of Chemistry, Indian Institute of Technology
+                Hyderabad
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-geo-alt-fill text-danger me-2"></i>Kandi, Sangareddy, Telangana State, INDIA-502285
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-envelope-fill text-primary me-2"></i>
+                <strong>E-Mail:</strong>
+                <a href="mailto:prabu@chy.iith.ac.in" class="ms-1">prabu[at]chy.iith.ac.in</a>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-telephone-fill text-success me-2"></i>
+                <strong>Ph:</strong> +91 40 23 01 62 56
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-linkedin text-primary me-2"></i>
+                <strong>LinkedIn (PI):</strong>
+                <a href="https://www.linkedin.com/in/prabuiith/" target="_blank" rel="noopener noreferrer"
+                  class="ms-1">linkedin.com/in/prabuiith</a>
+              </li>
+              <li>
+                <i class="bi bi-linkedin text-primary me-2"></i>
+                <strong>LinkedIn (Lab):</strong>
+                <a href="https://www.linkedin.com/in/omc-lab-761033425/" target="_blank" rel="noopener noreferrer"
+                  class="ms-1">linkedin.com/in/omc-lab-761033425</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer text-center py-4 border-top bg-white mt-2">
+      <div class="container">
+        <p class="text-muted small mb-0">
+          <i class="bi bi-c-circle me-1"></i>
+          Organometallics and Materials Chemistry Laboratory, Department of Chemistry, IIT Hyderabad.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button type="button" id="backToTop" class="btn btn-primary back-to-top rounded-circle shadow"
+      aria-label="Back to top" title="Back to top">
+      <i class="bi bi-arrow-up-short fs-5"></i>
+    </button>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+      <button type="button" id="lightboxClose" class="lightbox-close btn btn-light rounded-circle"
+        aria-label="Close preview">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="">
+      <div id="lightboxCaption" class="lightbox-caption text-white mt-3 small text-center"></div>
     </div>
 
-    <!-- Home -->
-    <section id="home" class="page-section">
-      <h2>Home</h2>
-      <p class="section-lead">
-        Welcome to the Organometallics and Materials Chemistry Laboratory at IIT Hyderabad. Our research focuses on
-        synthesis, catalysis, and novel material development.
-      </p>
-      <figure class="hero-figure">
-        <img src="https://people.iith.ac.in/prabu/images/gp26s.jpg"
-          alt="Organometallics and Materials Chemistry Lab Group Photo" class="zoomable">
-      </figure>
-    </section>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notify" role="status" aria-live="polite"></div>
 
-    <!-- Research -->
-    <section id="research" class="page-section">
-      <h2>Research</h2>
-      <p class="section-lead">
-        Explore our main research thrusts in organometallic chemistry, homogeneous catalysis, and advanced functional
-        materials.
-      </p>
-      <figure class="hero-figure">
-        <img src="https://people.iith.ac.in/prabu/images/GP-Research.jpeg"
-          alt="Research Overview - Organometallics and Materials Chemistry" class="zoomable" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- Publications & Patents -->
-    <section id="publications" class="page-section">
-      <h2>Publications &amp; Patents</h2>
-      <p class="section-lead">
-        Search, filter, copy citations, or export our peer-reviewed journal articles and granted/filed patents.
-      </p>
-
-      <div class="pub-stats-grid" aria-label="Publication Metrics">
-        <div class="stat-card">
-          <div class="stat-value" id="statTotalPubs">—</div>
-          <div class="stat-label">Total Entries</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statArticles">—</div>
-          <div class="stat-label">Journal Articles</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statPatents">—</div>
-          <div class="stat-label">Patents</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statYearSpan">—</div>
-          <div class="stat-label">Active Years</div>
-        </div>
-      </div>
-
-      <div class="pub-controls" role="search" aria-label="Filter Publications">
-        <div class="search-input-wrap">
-          <input type="search" id="pubSearch" class="search-input"
-            placeholder="Search by title, author, journal, keyword, or patent no..." aria-label="Search publications">
-        </div>
-
-        <select id="pubTypeFilter" class="filter-select" aria-label="Filter by type">
-          <option value="all">All Types</option>
-          <option value="Journal Article">Journal Articles</option>
-          <option value="Patent">Patents</option>
-        </select>
-
-        <select id="pubYearFilter" class="filter-select" aria-label="Filter by year">
-          <option value="all">All Years</option>
-        </select>
-
-        <select id="pubJournalFilter" class="filter-select" aria-label="Filter by journal">
-          <option value="all">All Journals</option>
-        </select>
-
-        <select id="pubSort" class="filter-select" aria-label="Sort publications">
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
-          <option value="id-desc">Entry # (High → Low)</option>
-          <option value="id-asc">Entry # (Low → High)</option>
-        </select>
-
-        <button type="button" id="pubResetBtn" class="btn">Reset</button>
-        <button type="button" id="pubExportBtn" class="btn btn-primary">Export List</button>
-      </div>
-
-      <div class="pub-toolbar-meta">
-        <span id="pubResultCount">Loading publications...</span>
-      </div>
-
-      <div id="pubList" class="pub-list" aria-live="polite"></div>
-      <div id="pubPagination" class="pub-pagination"></div>
-    </section>
-
-    <!-- Highlights -->
-    <section id="highlights" class="page-section">
-      <h2>Highlights</h2>
-
-      <h3>Students Award / Fellowship</h3>
-      <ul class="highlights-list">
-        <li>Mr. Amitkumar Girbide (R. No: CY21RESCH01003) has received the Wiley VCH-Chemistry A European Journal best
-          poster award from the International Conference on Main Group Molecules to Materials-III, held at IIT Bombay,
-          India from 09th-12th Feb. 2025.</li>
-        <li>Mr. Nandeshwar Muneshwar Giridhar (R. No: CY18Resch11007) has received the American Chemical
-          Society-Organometallics best poster award from the International Conference on Main Group Molecules to
-          Materials-II, held at NISER Bhubaneswar, India from 13th-15th Dec 2021.</li>
-        <li>Mr. V. Moulali's work on Chalcogen Bonding Induced Tetraselenides from Twisted Diselenides (European Journal
-          of Inorganic Chemistry, 2020, 25, 2403-2407.) has been featured #OnTheCover and therefore made it into
-          #MyFavouriteEurJIC #TopAuthors by the Editor of European Journal of Inorganic Chemistry in 2021.</li>
-        <li>Mr. Mannaem Adinarayana has received the TEEP-KMU internship fellowship from KMU, Taiwan, 2020.</li>
-        <li>Mr. Muneshwar Nandeshwar has received the internship fellowship from Ritsumeikan University, Japan, Feb-2020
-          to March 2020.</li>
-        <li>Mr. M. Maruthupandi has received the TEEP-KMU internship fellowship from KMU, Taiwan, April 2019.</li>
-        <li>Mr. Gembali Raju has received the Best Poster Award from National Symposium on Materials in Healthcare,
-          6th-8th Sept. 2018.</li>
-        <li>Mr. V. Moulali has received the JASSO internship fellowship from Ritsumeikan University, Japan, Oct-2018 to
-          Dec 2018.</li>
-        <li>Mr. V. Moulali has received the JASSO internship fellowship from Ritsumeikan University, Japan, Dec-2017 to
-          Jan 2018.</li>
-        <li>A. Sathyanarayana has received the Ritsumeikan University Post-Doc Fellowship from Ritsumeikan University,
-          Japan, Feb 2017.</li>
-        <li>Mr. Katam Srinivas has received the JASSO internship fellowship from Ritsumeikan University, Japan, Nov-2016
-          to Jan 2017.</li>
-        <li>Mr. V. Moulali has received the travel grant from Ritsumeikan University, Japan, to attend the SOFT/HARD 2017
-          conference at Ritsumeikan University, Japan, Jan-2017.</li>
-        <li>Mr. Katam Srinivas has received the JASSO internship fellowship from Ritsumeikan University, Japan, Feb 2016
-          to Apr 2016.</li>
-        <li>Mr. Katam Srinivas has received the travel grant from Ritsumeikan University, Japan, to attend the SOFT/HARD
-          2016 conference at Ritsumeikan University, Japan, Jan-2017.</li>
-        <li>Mr. Ch. Nagababu has received the DAAD-DST PPP fellowship to visit Ruhr University of Bochum, Germany,
-          July-2016.</li>
-        <li>Mr. Katam Srinivas has received the DAAD-DST PPP fellowship to visit Ruhr University of Bochum, Germany,
-          July-2016.</li>
-        <li>Mr. Katam Srinivas has received the Dalton Transactions Best Poster Award from Frontiers in Inorganic and
-          Organometallics organized by IIT Indore, April 14-15, 2016.</li>
-        <li>Ch. Naga Babu has received the Best Poster Award from CRSI Emerging Trends in Chemistry, February 18-20,
-          2016, CRSI-MKU (Among 84 posters).</li>
-        <li>Mr. Gembali Raju has received the Best Poster Award from 10th Mid-year CRSI Symposium in Chemistry (CRSI
-          Mid-2015), NIT Trichy, 23rd to 25th July 2015 (Among 324 posters).</li>
-        <li>Ch. Naga Babu has received the Best Poster Award from CRSI-NSC-17, 06th-08th Feb 2015 (Among 600 posters).</li>
-      </ul>
-
-      <h3>Research Excellence Awards</h3>
-      <ul class="highlights-list">
-        <li>Ch. Naga Babu has received the Research Excellence Award from IIT Hyderabad, March 2016.</li>
-        <li>Mr. Katam Srinivas has received the Research Excellence Award from IIT Hyderabad, March 2016.</li>
-        <li>Dr. Paladugu Suresh has received the Research Excellence Award from IIT Hyderabad, March 2016.</li>
-        <li>Dr. Arruri Sathyanarayana has received the Research Excellence Award from IIT Hyderabad, March 2016.</li>
-        <li>Project based Personnel Exchange Programme Fellowship has been Granted by DST-DAAD (DST-DAAD PPP-2015,
-          Indo-German).</li>
-        <li>Ch. Naga Babu has received the Research Excellence Award from IIT Hyderabad, March 2015.</li>
-        <li>A. Sathyanarayana has received the Research Excellence Award from IIT Hyderabad, March 2015.</li>
-      </ul>
-    </section>
-
-    <!-- Fundings -->
-    <section id="fundings" class="page-section">
-      <h2>Fundings</h2>
-      <p class="section-lead">Details on current and past research grants supported by government agencies and industry
-        partners: <strong>23 Projects</strong></p>
-
-      <div class="funding-layout">
-        <img src="https://people.iith.ac.in/prabu/images/Fund.png" alt="Research Funding Agencies"
-          class="funding-img zoomable" loading="lazy">
-        <div>
-          <p>Supported by leading national and international funding bodies:</p>
-          <div class="funding-agencies">
-            <span class="agency-pill">IITH</span>
-            <span class="agency-pill">ANRF</span>
-            <span class="agency-pill">CSIR</span>
-            <span class="agency-pill">UGC</span>
-            <span class="agency-pill">JST</span>
-            <span class="agency-pill">JICA</span>
-            <span class="agency-pill">DRDO</span>
-            <span class="agency-pill">DAAD</span>
-            <span class="agency-pill">ICMR</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research Group -->
-    <section id="group" class="page-section">
-      <h2>Research Group</h2>
-      <p class="section-lead">Meet our Principal Investigator, Postdoctoral Fellows, Ph.D. Scholars, and Masters
-        students.</p>
-
-      <!-- Principal Investigator Profile -->
-      <article class="pi-profile">
-        <img src="https://people.iith.ac.in/prabu/images/gp26a.jpg" alt="Prof. Dr. Ganesan Prabu Sankar"
-          class="pi-photo zoomable">
-        <div class="pi-details">
-          <h3>Prof. Dr. Ganesan Prabu Sankar</h3>
-
-          <div class="profile-subheading">Academic Profile</div>
-          <ul class="profile-list">
-            <li><strong>Ph.D. (2004):</strong> Dept. of Chemistry, IIT Bombay, India</li>
-            <li><strong>M.Sc. (1999):</strong> School of Chemistry, University of Madras, India</li>
-            <li><strong>B.Sc. (1997):</strong> University of Madras, India</li>
-          </ul>
-
-          <div class="profile-subheading">Professional Experience — Present</div>
-          <ul class="profile-list">
-            <li><strong>2019–:</strong> Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li><strong>2023–:</strong> Professor (Adjunct Faculty), Dept. of Heritage Science and Technology, IIT
-              Hyderabad</li>
-            <li><strong>2023–:</strong> Professor (Adjunct Faculty), Centre for Research in Education Assisted by
-              TEchnology (CREATE), IIT Hyderabad</li>
-            <li><strong>2026 (Sept.)–:</strong> Member of Academic Advisory Committee, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Liaison Officer, OBC, PwD &amp; EWS, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Chairman, OBC Cell, IIT Hyderabad</li>
-            <li><strong>2024–:</strong> Student Grievance Cell, HST, IIT Hyderabad</li>
-          </ul>
-
-          <div class="profile-subheading">Professional Experience — Past</div>
-          <ul class="profile-list">
-            <li>SSHN Visiting Faculty, University of Clermont-Ferrand, France</li>
-            <li>Visiting Faculty, NIMS, Japan</li>
-            <li>Faculty In-charge, Prime Minister's Research Fellowship (PMRF) Scheme, IIT Hyderabad</li>
-            <li>Visiting Researcher, Ritsumeikan University, Japan</li>
-            <li>DUO-ASEM Professor Fellowship</li>
-            <li>Dean (Students), IIT Hyderabad</li>
-            <li>Chair, Hostel Coordinating Unit, IIT Hyderabad</li>
-            <li>Chair, Counselling Cell, IIT Hyderabad</li>
-            <li>Warden, Hostel, IIT Hyderabad</li>
-            <li>Associate Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li>Alexander von Humboldt Visiting Fellow, AC-II, Ruhr-University of Bochum, Germany</li>
-            <li>Assistant Professor, Department of Chemistry, IIT Hyderabad</li>
-            <li>Alexander von Humboldt Post-Doctoral Fellow, Ruhr-University of Bochum, Germany</li>
-            <li>CNRS Post-Doctoral Fellow, Sciences Chimiques de Rennes, University of Rennes, France</li>
-            <li>EGIDE Post-Doctoral Fellow, ISM, University of Bordeaux, France</li>
-          </ul>
-
-          <div class="profile-subheading">Awards / Fellowships</div>
-          <ul class="profile-list">
-            <li><strong>2026:</strong> Faculty Excellence Awards based on Patents Granted, IIT Hyderabad, India</li>
-            <li><strong>2025:</strong> Best Teaching Award, IIT Hyderabad, India</li>
-            <li><strong>2024:</strong> Scientific High-Level Visiting Fellowship 2024, France</li>
-            <li><strong>2022–2023:</strong> Visiting Researcher, Ritsumeikan University, Japan</li>
-            <li><strong>2021:</strong> FRSC (Fellow of the Royal Society of Chemistry), UK</li>
-            <li><strong>2020:</strong> DUO-ASEM Professor Fellowship 2020, Germany</li>
-            <li><strong>2020:</strong> Best Teaching Award, IIT Hyderabad, India</li>
-            <li><strong>2013:</strong> Alexander von Humboldt Fellowship, Germany</li>
-            <li><strong>2013:</strong> IIT Bombay Research Paper Award, IIT Bombay, India</li>
-            <li><strong>2007:</strong> Alexander von Humboldt Fellowship, Germany</li>
-            <li><strong>2006:</strong> CNRS Post-Doctoral Fellowship, France</li>
-            <li><strong>2004–2006:</strong> EGIDE Post-Doctoral Fellowship, France</li>
-          </ul>
-
-          <div class="profile-identifiers">
-            <span><strong>Scopus Author ID:</strong> 6506503252</span>
-            <span><strong>ORCID ID:</strong> <a href="https://orcid.org/0000-0003-1772-135X" target="_blank"
-                rel="noopener noreferrer">0000-0003-1772-135X</a></span>
-          </div>
-        </div>
-      </article>
-
-      <h3>Current Group Members</h3>
-      <div id="groupCategoryPills" class="filter-pills" role="group" aria-label="Filter group members by role"></div>
-      <div id="groupGrid" class="group-grid"></div>
-    </section>
-
-    <!-- Alumni -->
-    <section id="alumni" class="page-section">
-      <h2>Alumni</h2>
-      <p class="section-lead">Former group members and where they are pursuing their careers now.</p>
-    </section>
-
-    <!-- Equipment -->
-    <section id="equipment" class="page-section">
-      <h2>Equipment</h2>
-      <p class="section-lead">Overview of major laboratory instruments and synthesis facilities available in our lab.</p>
-      <figure class="hero-figure">
-        <img src="https://people.iith.ac.in/prabu/images/Equipment.gif" alt="Laboratory Equipment" class="zoomable"
-          loading="lazy">
-      </figure>
-    </section>
-
-    <!-- Lab Visit -->
-    <section id="visit" class="page-section">
-      <h2>Lab Visit</h2>
-      <p class="section-lead">Guidelines and scheduling information for prospective students and academic visitors.</p>
-      <figure class="hero-figure">
-        <img src="https://people.iith.ac.in/prabu/images/lab.gif" alt="OMC Lab Visit" class="zoomable" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- Teaching -->
-    <section id="teaching" class="page-section">
-      <h2>Teaching</h2>
-
-      <h3>Courses Offering</h3>
-      <ul class="course-list">
-        <li>CY 6120 Advanced Organometallic Chemistry</li>
-        <li>CY 7140 Fundamentals and Applications of Small Molecule X-ray Crystallography</li>
-        <li>CY52020 Solid-State Chemistry</li>
-        <li>CY5110 Concepts in Inorganic Chemistry</li>
-        <li>CY5130 Advanced Inorganic Chemistry</li>
-        <li>IC1030: Introduction to Systematic Inorganic Chemistry &amp; Applications</li>
-        <li>HT52020: Spectroscopy Techniques for Heritage Material Analysis-Final</li>
-        <li>CY60999: Chemical Handling and Safe Laboratory Practices</li>
-      </ul>
-
-      <h3>Courses Offered</h3>
-      <ul class="course-list">
-        <li>CY7995: Data Analysis in Inorganic Chemistry</li>
-        <li>CY8998 Applications of 3D Printing in Chemistry</li>
-        <li>CY8999: Principles of Single Crystal X-Ray Diffraction</li>
-        <li>CY7120 Advanced Organometallic Chemistry</li>
-        <li>CY6110 Metals in Biological Systems</li>
-        <li>CY5111 Inorganic Chemistry Practical's</li>
-        <li>CY6220 Physical Methods in Chemistry</li>
-        <li>BTech: Preparative Course (Inorganic Chemistry)</li>
-        <li>Good Laboratory Practices (A Short Lecture, 1h 30 min per Semester)</li>
-      </ul>
-    </section>
-
-    <!-- Outreach -->
-    <section id="outreach" class="page-section">
-      <h2>Outreach</h2>
-      <p class="section-lead">Educational initiatives, science workshops, and community engagement activities.</p>
-
-      <div class="outreach-grid">
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/RDC-230226a.jpg"
-            alt="Popular Science Lecture at PM SHREE Navodaya School" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Popular Science Lecture to PM SHREE Navodaya School, Class 11 students (84) on 23.02.2026
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/rdc-230126.jpg"
-            alt="Popular Science Lecture at PM SHREE School ZPHS" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Popular Science Lecture to PM SHREE School (ZPHS), Class 7, 8 &amp; 9 students (150) on 23.01.2026
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/OR-26-1.jpg"
-            alt="Popular Science Lecture at PM SHREE School ZPHS Jan 2026" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Popular Science Lecture to PM SHREE School (ZPHS), Class 7, 8 &amp; 9 students (150) on 06.01.2026
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/OR-25-1.jpeg"
-            alt="Popular Science Lecture at Vidya Vikas and Meridian School" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Popular Science Lecture to Vidya Vikas, Nizamabad, Class 11 &amp; 12 Science (90) students &amp; Meridian
-            School, Hyderabad, Class 11 &amp; 12 Science (100) students on 12.12.2025
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/OR-25-2.jpeg"
-            alt="Popular Science Lecture at SV Jr College Sangareddy" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Popular Science Lecture to SV Jr College students (120), Sangareddy, Telangana, Date: 12.12.2025
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/RU-IITH.jpg" alt="RUIITHS-2025 Joint Symposium"
-            class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Ritsumeikan University–IIT Hyderabad Joint Symposium-2025 (RUIITHS-2025), 29th–30th Aug. 2025
-            <a href="https://sites.google.com/chy.iith.ac.in/ruiiths2025/ru-iith-2025" target="_blank"
-              rel="noopener noreferrer">[Photos]</a>
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/MMM-3.JPG"
-            alt="International Conference on Main-Group Molecules to Materials-3" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            International Conference on Main-Group Molecules to Materials-3, 9th–12th Dec. 2023
-            <a href="https://sites.google.com/chy.iith.ac.in/mmm-iii/home" target="_blank"
-              rel="noopener noreferrer">[Photos]</a>
-          </div>
-        </article>
-
-        <article class="outreach-card">
-          <img src="https://people.iith.ac.in/prabu/images/LG-18.JPG"
-            alt="Photofunctional Gold Molecules and Nano Materials 2019" class="zoomable" loading="lazy">
-          <div class="outreach-caption">
-            Photofunctional Gold Molecules and Nano Materials 2019 (PGMNM2019), 8th March 2019
-            <a href="https://photos.app.goo.gl/XoqhLS7NeuG5TQDv7" target="_blank"
-              rel="noopener noreferrer">[Photos]</a>
-          </div>
-        </article>
-      </div>
-
-      <h3>Earlier Outreach Activities</h3>
-      <ul class="highlights-list">
-        <li>RSC Chem Careers India, at IICT, India, Jan. 2018</li>
-        <li>JICA-IITH, IITH, Oct. 2018</li>
-        <li>School Kids visit to research lab, IITH, Jan 2018 (Only for Girls)</li>
-        <li>UG &amp; PG Girls, IITH (Only for Girls), March 2018</li>
-      </ul>
-
-      <figure class="hero-figure">
-        <img src="https://people.iith.ac.in/prabu/images/or-2019.gif" alt="Outreach 2019 Highlights" class="zoomable"
-          loading="lazy">
-      </figure>
-    </section>
-
-    <!-- Photos -->
-    <section id="photos" class="page-section">
-      <h2>Photos</h2>
-      <p class="section-lead">Gallery of lab events, conference participation, celebrations, and group activities.</p>
-      <a href="https://goo.gl/photos/Agqi5EKViAD7RMaK6" target="_blank" rel="noopener noreferrer"
-        class="btn btn-primary">
-        View Full Photo Archive (Since 2010) ↗
-      </a>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="page-section">
-      <h2>Contact</h2>
-      <div class="contact-card">
-        <h3>Prof. Dr. Ganesan Prabu Sankar</h3>
-        <ul class="contact-info">
-          <li>Organometallics and Materials Chemistry Lab</li>
-          <li>Department of Chemistry</li>
-          <li>Indian Institute of Technology Hyderabad</li>
-          <li>Kandi, Sangareddy, Telangana State, INDIA-502285</li>
-          <li><strong>E-Mail:</strong> <a href="mailto:prabu@chy.iith.ac.in">prabu[at]chy.iith.ac.in</a></li>
-          <li><strong>Ph:</strong> +91 40 23 01 62 56</li>
-          <li><strong>LinkedIn (PI):</strong> <a href="https://www.linkedin.com/in/prabuiith/" target="_blank"
-              rel="noopener noreferrer">linkedin.com/in/prabuiith</a></li>
-          <li><strong>LinkedIn (Lab):</strong> <a href="https://www.linkedin.com/in/omc-lab-761033425/" target="_blank"
-              rel="noopener noreferrer">linkedin.com/in/omc-lab-761033425</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>&copy; Organometallics and Materials Chemistry Laboratory, Department of Chemistry, IIT Hyderabad.</p>
-  </footer>
-
-  <!-- Back to Top -->
-  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
-
-  <!-- Image Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
-    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">&times;</button>
-    <img id="lightboxImg" src="" alt="">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Structured Data & Application Script (works over both file:// and HTTP) -->
-  <script src="data/publications.js"></script>
-  <script src="data/group.js"></script>
-  <script src="js/app.js"></script>
+    <!-- Data & App Scripts -->
+    <script src="data/publications.js"></script>
+    <script src="data/group.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
 </body>
 
 </html>
