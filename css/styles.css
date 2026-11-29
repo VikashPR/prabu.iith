@@ -142,7 +142,9 @@ img {
 }
 
 .flag-counter-img {
-  max-width: 100%;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
   border-radius: 4px;
 }
 
