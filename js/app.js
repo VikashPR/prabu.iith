@@ -271,24 +271,53 @@
         .join('');
     }
 
+    function renderSocialIcon(url, label, cssClass, iconHtml) {
+      const clean = (url || '').trim();
+      if (clean) {
+        return `<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer" class="member-social-btn ${cssClass}" aria-label="${esc(label)}" title="${esc(label)}">${iconHtml}</a>`;
+      }
+      return `<span class="member-social-btn ${cssClass} member-social-btn--empty" aria-label="${esc(label)} (not yet linked)" title="${esc(label)} (coming soon)">${iconHtml}</span>`;
+    }
+
+    const orcidSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>`;
+    const scholarSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>`;
+
     function renderGrid() {
       const list = active === 'All' ? members : members.filter((m) => m.category === active);
       gridEl.innerHTML = list
-        .map(
-          (m) => `
+        .map((m) => {
+          const orcidId = (m.orcid || '').trim();
+          const orcidUrl = orcidId ? (orcidId.startsWith('http') ? orcidId : `https://orcid.org/${orcidId}`) : '';
+
+          const rows = [
+            m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
+            m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
+            m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>Joined:</strong> ${esc(m.joined)}</span></li>` : '',
+            m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : ''
+          ].filter(Boolean).join('');
+
+          return `
         <div class="col-12 col-sm-6 col-lg-4">
           <div class="card member-card h-100 shadow-sm border">
-            <div class="card-body text-center p-4">
+            <div class="card-body d-flex flex-column text-center p-4">
               <img src="${esc(m.photo)}" alt="${esc(m.name)}" class="member-photo zoomable" loading="lazy">
               <h4 class="h6 fw-bold mb-1">${esc(m.name)}</h4>
-              <span class="badge bg-primary mb-2">${esc(m.category)}</span>
+              <div class="mb-2">
+                <span class="badge bg-primary">${esc(m.category)}</span>
+                ${m.roleId ? `<div class="member-role-id">${esc(m.roleId)}</div>` : ''}
+              </div>
+              <div class="member-links mb-3">
+                ${renderSocialIcon(m.linkedin, `LinkedIn profile of ${m.name}`, 'member-social--linkedin', '<i class="bi bi-linkedin"></i>')}
+                ${renderSocialIcon(orcidUrl, `ORCID profile of ${m.name}`, 'member-social--orcid', orcidSvg)}
+                ${renderSocialIcon(m.scholar, `Google Scholar profile of ${m.name}`, 'member-social--scholar', scholarSvg)}
+              </div>
               <ul class="member-details">
-                ${m.details.map((d) => `<li><i class="bi bi-dot text-primary me-1"></i>${esc(d)}</li>`).join('')}
+                ${rows}
               </ul>
             </div>
           </div>
-        </div>`
-        )
+        </div>`;
+        })
         .join('');
     }
 
