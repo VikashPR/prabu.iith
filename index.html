@@ -100,7 +100,7 @@
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle px-3 py-2 fw-semibold" href="#research" id="researchDropdown"
                 role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-flask-fill me-1"></i>Research
+                <i class="bi bi-hexagon-fill me-1"></i>Research
               </a>
               <ul class="dropdown-menu shadow border-0" aria-labelledby="researchDropdown">
                 <li>
@@ -177,20 +177,6 @@
 
   </header>
 
-  <!-- Side Widgets (Desktop Wide Screens) -->
-  <aside class="side-widgets" aria-label="Visitor Counter">
-    <div class="side-widget-panel text-center">
-      <div class="sw-label">
-        <i class="bi bi-globe2 text-primary me-1"></i>Visitors
-      </div>
-      <a href="https://info.flagcounter.com/OMC_IITH" target="_blank" rel="noopener noreferrer">
-        <img
-          src="https://s01.flagcounter.com/count2/KLCi/bg_FFFFFF/txt_1711D1/border_FCFCFC/columns_8/maxflags_40/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
-          alt="Flag Counter" class="flag-counter-img img-fluid" loading="lazy">
-      </a>
-    </div>
-  </aside>
-
   <div class="content-spacer"></div>
 
   <!-- =================================================================
@@ -260,7 +246,7 @@
     <!-- RESEARCH -->
     <section id="research" class="page-section">
       <h2 class="section-heading">
-        <i class="bi bi-flask-fill"></i>Research
+        <i class="bi bi-hexagon-fill"></i>Research
       </h2>
       <p class="section-lead">
         Explore our main research thrusts in organometallic chemistry, homogeneous catalysis, and advanced functional
@@ -742,36 +728,70 @@
       </a>
     </section>
 
-    <!-- CONTACT -->
+    <!-- CONTACT & VISITORS -->
     <section id="contact" class="page-section">
       <h2 class="section-heading">
         <i class="bi bi-envelope-fill"></i>Contact
       </h2>
 
-      <div class="contact-block">
-        <h3 class="contact-name">
-          <i class="bi bi-person-circle text-primary me-2"></i>Prof. Dr. Ganesan Prabu Sankar
-        </h3>
-        <ul class="contact-list">
-          <li><i class="bi bi-flask-fill text-primary"></i>Organometallics and Materials Chemistry Lab</li>
-          <li><i class="bi bi-building text-primary"></i>Department of Chemistry, Indian Institute of Technology
-            Hyderabad</li>
-          <li><i class="bi bi-geo-alt-fill text-danger"></i>Kandi, Sangareddy, Telangana State, INDIA-502285</li>
-          <li><i class="bi bi-envelope-fill text-primary"></i>
-            <a href="mailto:prabu@chy.iith.ac.in">prabu[at]chy.iith.ac.in</a>
-          </li>
-          <li><i class="bi bi-telephone-fill text-success"></i>+91 40 23 01 62 56</li>
-          <li><i class="bi bi-linkedin text-primary"></i>
-            <a href="https://www.linkedin.com/in/prabuiith/" target="_blank"
-              rel="noopener noreferrer">linkedin.com/in/prabuiith</a>
-            <span class="text-muted small ms-2">(PI)</span>
-          </li>
-          <li><i class="bi bi-linkedin text-primary"></i>
-            <a href="https://www.linkedin.com/in/omc-lab-761033425/" target="_blank"
-              rel="noopener noreferrer">linkedin.com/in/omc-lab-761033425</a>
-            <span class="text-muted small ms-2">(Lab)</span>
-          </li>
-        </ul>
+      <div class="row g-4 align-items-start mt-1">
+        <div class="col-12 col-lg-7">
+          <div class="contact-info-clean">
+            <h3 class="contact-name mb-1">Prof. Dr. Ganesan Prabu Sankar</h3>
+            <p class="text-muted small mb-3">
+              Organometallics and Materials Chemistry Laboratory · Department of Chemistry, IIT Hyderabad
+            </p>
+            <ul class="contact-list">
+              <li>
+                <i class="bi bi-geo-alt-fill text-danger"></i>
+                <span>Kandi, Sangareddy, Telangana State, INDIA – 502285</span>
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill text-primary"></i>
+                <a href="mailto:prabu@chy.iith.ac.in">prabu[at]chy.iith.ac.in</a>
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill text-success"></i>
+                <span>+91 40 23 01 62 56</span>
+              </li>
+              <li>
+                <i class="bi bi-linkedin text-primary"></i>
+                <span>
+                  <a href="https://www.linkedin.com/in/prabuiith/" target="_blank"
+                    rel="noopener noreferrer">linkedin.com/in/prabuiith</a>
+                  <span class="text-muted small ms-1">(PI)</span>
+                </span>
+              </li>
+              <li>
+                <i class="bi bi-linkedin text-primary"></i>
+                <span>
+                  <a href="https://www.linkedin.com/in/omc-lab-761033425/" target="_blank"
+                    rel="noopener noreferrer">linkedin.com/in/omc-lab-761033425</a>
+                  <span class="text-muted small ms-1">(Lab)</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="visitors-panel" aria-label="Visitor Counter">
+            <h3 class="h6 fw-bold text-dark mb-2 d-flex align-items-center gap-2">
+              <i class="bi bi-globe2 text-primary"></i>Global Visitors
+            </h3>
+            <div class="border rounded-3 p-3 bg-white d-inline-block">
+              <a href="https://info.flagcounter.com/OMC_IITH" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="https://s01.flagcounter.com/count2/KLCi/bg_FFFFFF/txt_1711D1/border_FCFCFC/columns_8/maxflags_40/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
+                  alt="Flag Counter" class="flag-counter-img img-fluid" loading="lazy">
+              </a>
+            </div>
+            <p class="text-muted small mt-3 mb-0">
+              <i class="bi bi-mortarboard-fill text-primary me-1"></i>
+              Prospective PhD &amp; Post-Doc candidates (CSIR-JRF / UGC-JRF / GATE) may reach out via email.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
