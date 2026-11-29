@@ -169,30 +169,11 @@ function renderAlumni(members) {
 
 function applyHeroConfig(hero) {
   if (!hero) return;
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el && val) el.textContent = val;
-  };
-  setText('heroDept', hero.department);
-  setText('heroInst', hero.institute);
-  setText('heroDesc', hero.labDescription);
-
   const heroImg = document.getElementById('heroGroupImg');
   if (heroImg && hero.heroGroupPhotoUrl) heroImg.src = hero.heroGroupPhotoUrl;
 
   const resImg = document.getElementById('researchOverviewImg');
   if (resImg && hero.researchOverviewImageUrl) resImg.src = hero.researchOverviewImageUrl;
-
-  const pillarsEl = document.getElementById('heroPillars');
-  if (pillarsEl && Array.isArray(hero.pillars) && hero.pillars.length) {
-    const classes = ['pillar-o', 'pillar-m', 'pillar-c', 'pillar-l'];
-    pillarsEl.innerHTML = hero.pillars
-      .map(
-        (p, i) =>
-          `<span class="hero-pillar"><span class="pillar-dot ${classes[i % classes.length]}"></span>${esc(p)}</span>`
-      )
-      .join('');
-  }
 }
 
 function applyFundingsConfig(fundings) {
