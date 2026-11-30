@@ -282,6 +282,52 @@ const DATA = window.LAB_DATA || { publications: [], group: [] };
   let groupRef = [];
   let activeGroupCat = 'All';
 
+  const ORCID_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>`;
+  const SCHOLAR_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>`;
+
+  function renderSocialIcon(url, label, cssClass, iconHtml) {
+    const clean = (url || '').trim();
+    if (clean) {
+      return `<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer" class="member-social-btn ${cssClass}" aria-label="${esc(label)}" title="${esc(label)}">${iconHtml}</a>`;
+    }
+    return `<span class="member-social-btn ${cssClass} member-social-btn--empty" aria-label="${esc(label)} (not yet linked)" title="${esc(label)} (coming soon)">${iconHtml}</span>`;
+  }
+
+  function renderMemberCard(m, { isAlumni = false } = {}) {
+    const orcidId = (m.orcid || '').trim();
+    const orcidUrl = orcidId ? (orcidId.startsWith('http') ? orcidId : `https://orcid.org/${orcidId}`) : '';
+
+    const rows = [
+      m.presentPosition ? `<li><i class="bi bi-briefcase-fill text-primary me-2"></i><span><strong>Present:</strong> ${esc(m.presentPosition)}</span></li>` : '',
+      m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
+      m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
+      m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>${isAlumni ? 'Tenure' : 'Joined'}:</strong> ${esc(m.joined)}</span></li>` : '',
+      m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : '',
+    ].filter(Boolean).join('');
+
+    return `
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card member-card h-100 shadow-sm border">
+          <div class="card-body d-flex flex-column text-center p-4">
+            ${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" class="member-photo zoomable" loading="lazy">` : ''}
+            <h4 class="h6 fw-bold mb-1">${esc(m.name)}</h4>
+            <div class="mb-2">
+              <span class="badge bg-primary">${esc(m.category || (isAlumni ? 'Alumni' : 'Member'))}</span>
+              ${m.roleId ? `<div class="member-role-id">${esc(m.roleId)}</div>` : ''}
+            </div>
+            <div class="member-links mb-3">
+              ${renderSocialIcon(m.linkedin, `LinkedIn profile of ${m.name}`, 'member-social--linkedin', '<i class="bi bi-linkedin"></i>')}
+              ${renderSocialIcon(orcidUrl, `ORCID profile of ${m.name}`, 'member-social--orcid', ORCID_SVG)}
+              ${renderSocialIcon(m.scholar, `Google Scholar profile of ${m.name}`, 'member-social--scholar', SCHOLAR_SVG)}
+            </div>
+            <ul class="member-details">
+              ${rows}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+  }
+
   function initGroup(overrideMembers) {
     groupRef = Array.isArray(overrideMembers) ? overrideMembers : (DATA.group || []);
     const members = groupRef;
@@ -301,58 +347,9 @@ const DATA = window.LAB_DATA || { publications: [], group: [] };
         .join('');
     }
 
-    function renderSocialIcon(url, label, cssClass, iconHtml) {
-      const clean = (url || '').trim();
-      if (clean) {
-        return `<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer" class="member-social-btn ${cssClass}" aria-label="${esc(label)}" title="${esc(label)}">${iconHtml}</a>`;
-      }
-      return `<span class="member-social-btn ${cssClass} member-social-btn--empty" aria-label="${esc(label)} (not yet linked)" title="${esc(label)} (coming soon)">${iconHtml}</span>`;
-    }
-
-    const orcidSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>`;
-    const scholarSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>`;
-
     function renderGrid() {
       const list = activeGroupCat === 'All' ? groupRef : groupRef.filter((m) => m.category === activeGroupCat);
-      gridEl.innerHTML = list
-        .map((m) => {
-          const orcidId = (m.orcid || '').trim();
-          const orcidUrl = orcidId ? (orcidId.startsWith('http') ? orcidId : `https://orcid.org/${orcidId}`) : '';
-
-          let rows = [
-            m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
-            m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
-            m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>Joined:</strong> ${esc(m.joined)}</span></li>` : '',
-            m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : ''
-          ].filter(Boolean).join('');
-
-          if (!rows && Array.isArray(m.details)) {
-            rows = m.details.map((d) => `<li><i class="bi bi-dot text-primary me-1"></i>${esc(d)}</li>`).join('');
-          }
-
-          return `
-        <div class="col-12 col-sm-6 col-lg-4">
-          <div class="card member-card h-100 shadow-sm border">
-            <div class="card-body d-flex flex-column text-center p-4">
-              <img src="${esc(m.photo)}" alt="${esc(m.name)}" class="member-photo zoomable" loading="lazy">
-              <h4 class="h6 fw-bold mb-1">${esc(m.name)}</h4>
-              <div class="mb-2">
-                <span class="badge bg-primary">${esc(m.category)}</span>
-                ${m.roleId ? `<div class="member-role-id">${esc(m.roleId)}</div>` : ''}
-              </div>
-              <div class="member-links mb-3">
-                ${renderSocialIcon(m.linkedin, `LinkedIn profile of ${m.name}`, 'member-social--linkedin', '<i class="bi bi-linkedin"></i>')}
-                ${renderSocialIcon(orcidUrl, `ORCID profile of ${m.name}`, 'member-social--orcid', orcidSvg)}
-                ${renderSocialIcon(m.scholar, `Google Scholar profile of ${m.name}`, 'member-social--scholar', scholarSvg)}
-              </div>
-              <ul class="member-details">
-                ${rows}
-              </ul>
-            </div>
-          </div>
-        </div>`;
-        })
-        .join('');
+      gridEl.innerHTML = list.map((m) => renderMemberCard(m, { isAlumni: false })).join('');
     }
 
     if (!pillsEl.dataset.bound) {
@@ -529,43 +526,74 @@ const DATA = window.LAB_DATA || { publications: [], group: [] };
     }
   }
 
-  function renderAlumni(members) {
-    const container = document.getElementById('alumniGrid');
-    if (!container || !Array.isArray(members)) return;
-    const alumni = members
-      .filter((m) => m.status === 'alumni')
-      .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  let alumniRef = [];
+  let activeAlumniCat = 'All';
+  let alumniVisibleCount = 24;
 
-    if (!alumni.length) {
+  function renderAlumni(items) {
+    if (Array.isArray(items)) {
+      alumniRef = [...items].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+    }
+    const container = document.getElementById('alumniGrid');
+    const pillsEl = document.getElementById('alumniCategoryPills');
+    const paginEl = document.getElementById('alumniPagination');
+    if (!container) return;
+
+    if (!alumniRef.length) {
       container.innerHTML = '';
+      if (pillsEl) pillsEl.innerHTML = '';
+      if (paginEl) paginEl.innerHTML = '';
       return;
     }
 
-    container.innerHTML = alumni
-      .map((m) => {
-        const rows = [
-          m.researchInterest ? `<li><i class="bi bi-flask text-primary me-2"></i><span><strong>Research:</strong> ${esc(m.researchInterest)}</span></li>` : '',
-          m.education ? `<li><i class="bi bi-mortarboard text-primary me-2"></i><span><strong>Education:</strong> ${esc(m.education)}</span></li>` : '',
-          m.joined ? `<li><i class="bi bi-calendar3 text-primary me-2"></i><span><strong>Joined:</strong> ${esc(m.joined)}</span></li>` : '',
-          m.coGuide ? `<li><i class="bi bi-person-check text-primary me-2"></i><span><strong>Co-Guide:</strong> ${esc(m.coGuide)}</span></li>` : '',
-        ].filter(Boolean).join('');
+    const cats = ['All', ...new Set(alumniRef.map((m) => m.category).filter(Boolean))];
+    if (!cats.includes(activeAlumniCat)) activeAlumniCat = 'All';
 
-        return `
-        <div class="col-12 col-sm-6 col-lg-4">
-          <div class="card member-card h-100 shadow-sm border">
-            <div class="card-body d-flex flex-column text-center p-4">
-              ${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" class="member-photo zoomable" loading="lazy">` : ''}
-              <h4 class="h6 fw-bold mb-1">${esc(m.name)}</h4>
-              <div class="mb-2">
-                <span class="badge bg-secondary">${esc(m.category || 'Alumni')}</span>
-                ${m.roleId ? `<div class="member-role-id">${esc(m.roleId)}</div>` : ''}
-              </div>
-              <ul class="member-details">${rows}</ul>
-            </div>
-          </div>
-        </div>`;
-      })
+    if (pillsEl) {
+      pillsEl.innerHTML = cats
+        .map((cat) => {
+          const count = cat === 'All' ? alumniRef.length : alumniRef.filter((m) => m.category === cat).length;
+          return `<button type="button" class="pill-btn${cat === activeAlumniCat ? ' active' : ''}" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
+        })
+        .join('');
+
+      if (!pillsEl.dataset.bound) {
+        pillsEl.dataset.bound = '1';
+        pillsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.pill-btn');
+          if (!btn) return;
+          activeAlumniCat = btn.dataset.cat;
+          alumniVisibleCount = 24;
+          renderAlumni();
+        });
+      }
+    }
+
+    const filtered =
+      activeAlumniCat === 'All'
+        ? alumniRef
+        : alumniRef.filter((m) => m.category === activeAlumniCat);
+    const slice = filtered.slice(0, alumniVisibleCount);
+
+    container.innerHTML = slice
+      .map((m) => renderMemberCard(m, { isAlumni: true }))
       .join('');
+
+    if (paginEl) {
+      if (slice.length < filtered.length) {
+        const remaining = filtered.length - slice.length;
+        paginEl.innerHTML = `
+          <button type="button" class="btn btn-outline-primary px-4" id="alumniShowMoreBtn">
+            <i class="bi bi-plus-circle me-2"></i>Show More (${remaining} remaining)
+          </button>`;
+        document.getElementById('alumniShowMoreBtn').addEventListener('click', () => {
+          alumniVisibleCount += 24;
+          renderAlumni();
+        });
+      } else {
+        paginEl.innerHTML = '';
+      }
+    }
   }
 
   function applyHeroConfig(hero) {
@@ -667,8 +695,11 @@ const DATA = window.LAB_DATA || { publications: [], group: [] };
     const currentMembers = groupMembers
       .filter((m) => m.status !== 'alumni')
       .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+    const alumniMembers = groupMembers
+      .filter((m) => m.status === 'alumni')
+      .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
     initGroup(currentMembers);
-    renderAlumni(groupMembers);
+    renderAlumni(alumniMembers);
   }
 
   function applyPublications(publications) {
